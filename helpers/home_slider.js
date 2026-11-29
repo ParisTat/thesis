@@ -9,8 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
    * Θέτει το ενεργό dot με βάση το index
    */
   function setActiveDot(index) {
-    dots.forEach(dot => dot.classList.remove("active"));
+    dots.forEach(dot => {
+      dot.classList.remove("active");
+      dot.removeAttribute("aria-current");
+    });
     dots[index].classList.add("active");
+    dots[index].setAttribute("aria-current", "true");
   }
 
   /**

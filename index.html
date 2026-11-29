@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="el">
 <head>
+	<meta charset="utf-8">
 	<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<!-- Τίτλος της ιστοσελίδας -->
@@ -24,10 +25,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Burger κουμπί -->
-			<button class="menu-toggle" aria-label="Κλείσιμο μενού" aria-expanded="false">
+			<button class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -125,12 +126,12 @@
      ΕΝΟΤΗΤΑ: Dot Navigation
 ============================================ -->
 
-			<div class="dot-nav">
-  				<span class="dot" data-index="0"></span>
-  				<span class="dot" data-index="1"></span>
-  				<span class="dot" data-index="2"></span>
-				<span class="dot" data-index="3"></span>
-				<span class="dot" data-index="4"></span>
+			<div class="dot-nav" role="group" aria-label="Πλοήγηση ενοτήτων">
+  				<button type="button" class="dot" data-index="0" aria-label="Σχετικά με το project"></button>
+  				<button type="button" class="dot" data-index="1" aria-label="Θεωρία"></button>
+  				<button type="button" class="dot" data-index="2" aria-label="Quiz"></button>
+				<button type="button" class="dot" data-index="3" aria-label="Διπλωματική εργασία"></button>
+				<button type="button" class="dot" data-index="4" aria-label="Επικοινωνία"></button>
 			</div>
 
 	</div>

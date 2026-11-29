@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="el">
 	<head>
+	<meta charset="utf-8">
             <!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <!-- Τίτλος της ιστοσελίδας -->
@@ -25,10 +26,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Burger κουμπί -->
-			<button class="menu-toggle" aria-label="Κλείσιμο μενού" aria-expanded="false">
+			<button class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -55,18 +56,18 @@
 ============================================ -->
 
 	    <div class="container2" id="transitionIn">
-            <h2>Quiz: Μαύρες Τρύπες</h2>
+            <h1 class="page-title">Quiz: Μαύρες Τρύπες</h1>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Modal Τελικού Σκορ
 ============================================ -->
 
         <!-- Δημιουργία ενός modal για όταν τελειώνει το Quiz -->
-        <div class="modal-container" id="score-modal">
+        <div class="modal-container" id="score-modal" role="dialog" aria-modal="true" aria-labelledby="score-title">
 
             <div class="modal-content-container">
 
-                <h1>Συγχαρητήρια! Ολοκληρώσατε το Quiz.</h1>
+                <h2 id="score-title">Συγχαρητήρια! Ολοκληρώσατε το Quiz.</h2>
 
                 <!-- Λεπτομέρειες για τη διεξαγωγή του Quiz -->
                 <div class="grade-details">
@@ -79,7 +80,7 @@
 
                 <!-- Κουμπί για να συνεχίσει ο χρήστης -->
                 <div class="modal-button-container">
-                    <button onclick="closeScoreModal()">Επανεκκίνηση Quiz</button>
+                    <button id="restart-button" onclick="closeScoreModal()">Επανεκκίνηση Quiz</button>
                 </div>
 
             </div>
@@ -91,25 +92,25 @@
 
             <!-- Ενότητα Λεπτομερειών Quiz -->
             <div class="game-details-container">
-                <h1>Σωστά : <span id="player-score"></span> / <span class="questions-total"></span></h1>
-                <h1> Ερώτηση : <span id="question-number"></span> / <span class="questions-total"></span></h1>
+                <p>Σωστά : <span id="player-score"></span> / <span class="questions-total"></span></p>
+                <p>Ερώτηση : <span id="question-number"></span> / <span class="questions-total"></span></p>
             </div>
 
             <!-- Ενότητα Ερώτησης -->
             <div class="game-question-container">
-                <h1 id="display-question"></h1>
+                <h2 id="display-question" aria-live="polite"></h2>
             </div>
 
             <!-- Ενότητα Επιλογών Απάντησης -->
             <div class="game-options-container">
 
-               <div class="modal-container" id="option-modal">
+               <div class="modal-container" id="option-modal" role="dialog" aria-modal="true" aria-labelledby="option-modal-title">
 
                     <div class="modal-content-container">
-                         <h1>Παρακαλώ επιλέξτε μία επιλογή</h1>
+                         <h2 id="option-modal-title">Παρακαλώ επιλέξτε μία επιλογή</h2>
 
                          <div class="modal-button-container">
-                            <button onclick="closeOptionModal()">Συνέχεια</button>
+                            <button id="option-modal-button" onclick="closeOptionModal()">Συνέχεια</button>
                         </div>
 
                     </div>

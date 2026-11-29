@@ -8,20 +8,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.querySelector('.overlay');
 
     if (menuToggle && nav && overlay) {
+        // Ανοίγει ή κλείνει το menu και ενημερώνει το aria-expanded και την ετικέτα του κουμπιού
+        function setMenuOpen(open) {
+            nav.classList.toggle('active', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
+            // Αν το menu είναι ενεργό, απενεργοποιούμε το scroll της σελίδας
+            document.body.style.overflow = open ? 'hidden' : 'auto';
+        }
+
         // Όταν πατηθεί το burger κουμπί
         menuToggle.addEventListener('click', () => {
-            // Εναλλάσσουμε το class 'active' για εμφάνιση ή κλείσιμο του menu
-            nav.classList.toggle('active');
-            // Αν το menu είναι ενεργό, απενεργοποιούμε το scroll της σελίδας
-            document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : 'auto';
+            setMenuOpen(!nav.classList.contains('active'));
         });
 
         // Όταν πατηθεί το overlay (σκοτεινή περιοχή)
         overlay.addEventListener('click', () => {
-            // Κλείνουμε το menu
-            nav.classList.remove('active');
-            // Επαναφέρουμε το scroll της σελίδας
-            document.body.style.overflow = 'auto';
+            setMenuOpen(false);
+        });
+
+        // Το πλήκτρο Esc κλείνει το menu και επιστρέφει την εστίαση στο κουμπί
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && nav.classList.contains('active')) {
+                setMenuOpen(false);
+                menuToggle.focus();
+            }
         });
     }
 });

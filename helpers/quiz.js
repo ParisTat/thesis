@@ -284,6 +284,7 @@ function checkForAnswer() {
     // Έλεγχος για να βεβαιωθεί ότι ένα radio input έχει επιλεγεί
         if (options[0].checked === false && options[1].checked === false && options[2].checked === false && options[3].checked == false) {
         document.getElementById('option-modal').style.display = "flex"
+        document.getElementById('option-modal-button').focus() // Η εστίαση μπαίνει στο modal για χρήστες πληκτρολογίου
         return false // Δεν έγινε επιλογή: δεν προχωράμε στην επόμενη ερώτηση
     }
 
@@ -387,6 +388,7 @@ function handleEndGame() {
     document.getElementById('wrong-answers').textContent = wrongAttempt
     document.getElementById('right-answers').textContent = playerScore
     document.getElementById('score-modal').style.display = "flex"
+    document.getElementById('restart-button').focus()
 
 }
 
@@ -404,4 +406,5 @@ function closeScoreModal() {
 // Συνάρτηση για το κλείσιμο του warning modal
 function closeOptionModal() {
     document.getElementById('option-modal').style.display = "none"
+    document.getElementById('next-button').focus() // Επιστροφή της εστίασης στο κουμπί που άνοιξε το modal
 }

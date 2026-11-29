@@ -395,8 +395,9 @@ body {
     align-items: center;
 }
 
-.game-details-container h1{
+.game-details-container p{
     font-size: 1.2rem;
+    font-weight: bold;
     margin: auto;
 }
 
@@ -411,7 +412,7 @@ body {
     margin: 0 auto;
 }
 
-.game-question-container h1{
+.game-question-container h2{
     font-size: 1.1rem;
     text-align: center;
     margin: 0;
@@ -466,9 +467,24 @@ span label:hover{
     margin: 0;
 }
 
+/* Τα radio buttons κρύβονται μόνο οπτικά, ώστε να παραμένουν προσβάσιμα με πληκτρολόγιο και screen reader */
 input[type="radio"] {
-    position: relative;
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Ορατή εστίαση πληκτρολογίου στην επιλογή */
+input[type="radio"]:focus-visible + label {
+    outline: 3px solid #00b3ff;
+    outline-offset: 2px;
+    border-radius: 25px;
 }
 
 
@@ -529,8 +545,9 @@ input[type="radio"]:checked + label {
     border-radius: 25px;
 }
 
-.modal-content-container h1{
+.modal-content-container h2{
     font-size: 1.3rem;
+    margin-top: 12%;
     height: 3rem;
     color: lightgray;
     text-align: center;
@@ -578,7 +595,7 @@ input[type="radio"]:checked + label {
        width: 90%;
        height: 80vh;
     }
-    .game-details-container h1{
+    .game-details-container p{
         font-size: 1rem;
     }
 
@@ -586,7 +603,7 @@ input[type="radio"]:checked + label {
         height: 3rem;
     }
 
-    .game-question-container h1{
+    .game-question-container h2{
         font-size: 0.9rem;
      }
 
@@ -597,7 +614,7 @@ input[type="radio"]:checked + label {
         width: 90%;
         height: 25rem;
     }
-    .modal-content-container h1{
+    .modal-content-container h2{
         font-size: 1.2rem;
     }
 }
@@ -1213,6 +1230,8 @@ p {
 }
 
 .lightbox .close {
+  background: none;
+  border: none;
   position: absolute;
   top: 15px;
   right: 25px;
@@ -1311,6 +1330,41 @@ p {
   opacity: 1;
 }
 
+/* Τα dots είναι κουμπιά: μηδενίζουμε τα στυλ του .hero button */
+.dot-nav button.dot {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background-color: white;
+}
+
+/* Ορατή εστίαση πληκτρολογίου (το .hero button έχει outline: none) */
+.dot-nav button.dot:focus-visible,
+.menu-toggle:focus-visible,
+.lightbox button:focus-visible,
+.image-slider button:focus-visible,
+#backToTop:focus-visible,
+.next-button-container button:focus-visible,
+.modal-button-container button:focus-visible {
+  outline: 3px solid #00b3ff;
+  outline-offset: 3px;
+}
+
+img[role="button"]:focus-visible {
+  outline: 3px solid #00b3ff;
+  outline-offset: 3px;
+}
+
+/* Τίτλοι σελίδας (h1) με το μέγεθος που είχαν πριν ως h2/h4 */
+.hero h1.page-title {
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+.hero h1.page-title-small {
+  font-size: 1rem;
+}
+
 /* Slide Content */
 .slide-content {
   background-color: rgba(0, 0, 0, 0.6);
@@ -1369,5 +1423,14 @@ p {
 @media (max-width: 768px) {
   #myPDF {
     display: none;
+  }
+}
+
+/* Σε στενές οθόνες η πλήρης στοίχιση αφήνει μεγάλα κενά: στοίχιση αριστερά (το lang="el" ενεργοποιεί το hyphens) */
+@media (max-width: 600px) {
+  .text-block p,
+  .contact-intro {
+    text-align: left;
+    hyphens: auto;
   }
 }

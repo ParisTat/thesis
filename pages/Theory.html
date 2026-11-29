@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="el">
 
 	<head>
+	<meta charset="utf-8">
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
@@ -28,10 +29,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
-			<button class="menu-toggle" aria-label="Κλείσιμο μενού" aria-expanded="false">
+			<button class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -126,14 +127,14 @@
               </p>
               <!-- Image slider με buttons -->
               <div class="image-slider">
-                  <button class="prev">&#10094;</button>
+                  <button class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
 
                   <div class="slider-images">
                       <img src="../images/Supernova_gif.gif" alt="Gif έκρηξης Supernova" class="active">
                       <img src="../images/after-supernova.jpg" alt="After Supernova">
                   </div>
 
-                  <button class="next">&#10095;</button>
+                  <button class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
               </div>
           </div>
         </section>
@@ -192,7 +193,7 @@
         </section>
         
         <div class="img-center">
-              <img src="../images/mass comparison of black holes.jpg" alt="Απεικόνιση singularity και ορίζοντα γεγονότων">
+              <img src="../images/mass comparison of black holes.jpg" alt="Σύγκριση της μάζας και του μεγέθους των διαφορετικών ειδών μαύρων τρυπών">
         </div>
 
         <!-- === Section 4: Δομή και Συστατικά === -->
@@ -409,16 +410,16 @@
      ΕΝΟΤΗΤΑ: Lightbox για Εικόνες (Προαιρετικό)
 ============================================ -->
 
-    <div class="lightbox" id="lightbox">
-        <span class="close">&times;</span>
-        <button class="prev">&#10094;</button>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή εικόνας">
+        <button class="close" aria-label="Κλείσιμο">&times;</button>
+        <button class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
         <img id="lightbox-img" src="" alt="">
         <div id="lightboxCaption" class="caption"></div>
-        <button class="next">&#10095;</button>
+        <button class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
     </div>
 
 <!-- Κουμπί επιστροφής στην αρχή της σελίδας-->    
-    <button id="backToTop" title="Επιστροφή στην αρχή">↑</button>
+    <button id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή">↑</button>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Footer
