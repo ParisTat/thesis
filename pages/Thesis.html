@@ -1,10 +1,11 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="el">
 	<head>
+	<meta charset="utf-8">
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title>Thesis Page </title>
+		<title>Διπλωματική | Μαύρες Τρύπες</title>
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
 		<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
@@ -23,10 +24,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
-			<button class="menu-toggle" aria-label="Κλείσιμο μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -54,13 +55,18 @@
 
 		<div class="container2" id="transitionIn">
 
-		<h4>Διπλωματική εργασία</h4>
+		<h1 class="page-title page-title-small">Διπλωματική εργασία</h1>
 
-				<br>
-		
-		<!-- Χρήση του επίσημου viewer του PDF.js -->
+		<!-- Κουμπί που φαίνεται πάντα: τα κινητά δεν δείχνουν το PDF μέσα στη σελίδα -->
+		<div class="outro-buttons">
+			<a class="outro-button" href="../%CE%94%CE%99%CE%A0%CE%9B%CE%A9%CE%9C%CE%91%CE%A4%CE%99%CE%9A%CE%97%20%CE%A4%CE%91%CE%A4%CE%91%CE%A1%CE%99%CE%94%CE%97%CE%A3%20%CE%A0%CE%91%CE%A1%CE%99%CE%A3-%CE%A1%CE%91%CE%A6%CE%91%CE%97%CE%9B.pdf" target="_blank" rel="noopener">Άνοιγμα / λήψη του PDF (16 MB)</a>
+		</div>
+
+		<br>
+
+		<!-- Ενσωματωμένη προβολή του PDF από το ενσωματωμένο πρόγραμμα προβολής του browser, μόνο σε φαρδιές οθόνες (βλ. style.css) -->
 		<iframe
-			src="../ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf" id="myPDF" frameborder="0">
+			src="../ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf" id="myPDF" loading="lazy" title="Διπλωματική εργασία (PDF)">
 		</iframe>
 
 	</div>
@@ -75,6 +81,7 @@
 		<p>Created by Tataridis P. R. &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
 	</footer>
 
+	</div>
 </body>
 
 </html>

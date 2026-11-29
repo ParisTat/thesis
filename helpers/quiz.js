@@ -229,12 +229,14 @@ const questions = [
 ]
 
 
+const QUESTIONS_PER_ROUND = 10 // Πλήθος ερωτήσεων σε κάθε γύρο του quiz (η μοναδική τιμή που το ορίζει)
+
 let shuffledQuestions = [] // Κενός πίνακας για να κρατάει τις τυχαία επιλεγμένες ερωτήσεις
+let answerLocked = false // true όσο εμφανίζεται το χρωματικό feedback, ώστε να μην γίνει δεύτερη απάντηση
 
 function handleQuestions() { 
-    // Συνάρτηση για να ανακατεύει και να τοποθετεί 10 ερωτήσεις στον πίνακα shuffledQuestions
-    // Σε κάθε quiz θα ερωτώνται 10 ερωτήσεις τη φορά 
-    while (shuffledQuestions.length <= 9) {
+    // Συνάρτηση για να ανακατεύει και να τοποθετεί QUESTIONS_PER_ROUND ερωτήσεις στον πίνακα shuffledQuestions
+    while (shuffledQuestions.length < QUESTIONS_PER_ROUND) {
         const random = questions[Math.floor(Math.random() * questions.length)]
         if (!shuffledQuestions.includes(random)) {
             shuffledQuestions.push(random)
@@ -253,13 +255,15 @@ let indexNumber = 0 // Θα χρησιμοποιηθεί για την εμφά�
 function NextQuestion(index) {
     handleQuestions()
     const currentQuestion = shuffledQuestions[index]
-    document.getElementById("question-number").innerHTML = questionNumber
-    document.getElementById("player-score").innerHTML = playerScore
-    document.getElementById("display-question").innerHTML = currentQuestion.question;
-    document.getElementById("option-one-label").innerHTML = currentQuestion.optionA;
-    document.getElementById("option-two-label").innerHTML = currentQuestion.optionB;
-    document.getElementById("option-three-label").innerHTML = currentQuestion.optionC;
-    document.getElementById("option-four-label").innerHTML = currentQuestion.optionD;
+    // Το συνολικό πλήθος ερωτήσεων μπαίνει από τη σταθερά, όχι από το HTML
+    document.querySelectorAll(".questions-total").forEach((el) => { el.textContent = QUESTIONS_PER_ROUND })
+    document.getElementById("question-number").textContent = questionNumber
+    document.getElementById("player-score").textContent = playerScore
+    document.getElementById("display-question").textContent = currentQuestion.question;
+    document.getElementById("option-one-label").textContent = currentQuestion.optionA;
+    document.getElementById("option-two-label").textContent = currentQuestion.optionB;
+    document.getElementById("option-three-label").textContent = currentQuestion.optionC;
+    document.getElementById("option-four-label").textContent = currentQuestion.optionD;
 
 }
 
@@ -280,6 +284,8 @@ function checkForAnswer() {
     // Έλεγχος για να βεβαιωθεί ότι ένα radio input έχει επιλεγεί
         if (options[0].checked === false && options[1].checked === false && options[2].checked === false && options[3].checked == false) {
         document.getElementById('option-modal').style.display = "flex"
+        document.getElementById('option-modal-button').focus() // Η εστίαση μπαίνει στο modal για χρήστες πληκτρολογίου
+        return false // Δεν έγινε επιλογή: δεν προχωράμε στην επόμενη ερώτηση
     }
 
     // Έλεγχος αν το επιλεγμένο radio button είναι το ίδιο με την απάντηση (δηλαδή αν ο χρήστης απάντησε σωστά)
@@ -307,25 +313,44 @@ function checkForAnswer() {
             }, 1000)
         }
     })
+    return true
 }
 
 
 
 // Καλείται όταν πατηθεί το κουμπί επόμενης ερώτησης
 function handleNextQuestion() {
-    checkForAnswer() // Ελέγχει αν ο παίκτης επέλεξε σωστά ή λάθος
+    if (answerLocked) return // Ήδη απαντήθηκε: περιμένουμε την επόμενη ερώτηση
+    if (!checkForAnswer()) return // Ελέγχει αν ο παίκτης επέλεξε σωστά ή λάθος
+    setAnswerLocked(true) // Κλειδώνουμε τις επιλογές και το κουμπί μέχρι να εμφανιστεί η επόμενη ερώτηση
     unCheckRadioButtons()
     // Καθυστέρηση της επόμενης ερώτησης για ένα δευτερόλεπτο 
     setTimeout(() => {
-        if (indexNumber <= 9) {
-// Δείχνει την επόμενη ερώτηση όσο το νούμερο του index είναι μικρότερο του 9, το index νούμερο ξεκινά από 0 και φτάνει το 9, οπότε το 9 αντιστοιχεί στην 10η ερώτηση
+        if (indexNumber < QUESTIONS_PER_ROUND) {
+// Δείχνει την επόμενη ερώτηση όσο το index είναι μικρότερο από το πλήθος των ερωτήσεων (το index ξεκινά από 0)
             NextQuestion(indexNumber)
         }
         else {
-            handleEndGame()// Τερματίζει το παιχνίδι αν το indexNumber είναι μεγαλύτερο από 9, δηλαδή αν είμαστε ήδη στη 10η ερώτηση
+            handleEndGame()// Τερματίζει το παιχνίδι όταν έχουν απαντηθεί όλες οι ερωτήσεις του γύρου
         }
         resetOptionBackground()
+        setAnswerLocked(false)
+        // Το κουμπί που είχε την εστίαση απενεργοποιήθηκε, οπότε την επιστρέφουμε στην πρώτη επιλογή (όχι όταν ανοίγει το modal του σκορ)
+        if (document.getElementById('score-modal').style.display !== "flex") focusFirstOption()
     }, 1000);
+}
+
+// Εστίαση στην πρώτη επιλογή της τρέχουσας ερώτησης, για χρήστες πληκτρολογίου
+function focusFirstOption() {
+    const firstOption = document.getElementsByName("option")[0]
+    if (firstOption) firstOption.focus()
+}
+
+// Κλειδώνει ή ξεκλειδώνει τις επιλογές και το κουμπί "Επόμενη ερώτηση"
+function setAnswerLocked(locked) {
+    answerLocked = locked
+    document.getElementsByName("option").forEach((option) => { option.disabled = locked })
+    document.getElementById("next-button").disabled = locked
 }
 
 // Επαναφορά των επιλογών του background στο null μετά την εμφάνιση των σωστών/λάθος χρωμάτων
@@ -362,15 +387,16 @@ function handleEndGame() {
         remark = "Συγχαρητήρια! Συνέχισε την καλή δουλειά!"
         remarkColor = "green"
     }
-    const playerGrade = (playerScore / 10) * 100
+    const playerGrade = (playerScore / QUESTIONS_PER_ROUND) * 100
 
     // Δεδομένα για την εμφάνιση στον πίνακα του σκορ
-    document.getElementById('remarks').innerHTML = remark
+    document.getElementById('remarks').textContent = remark
     document.getElementById('remarks').style.color = remarkColor
-    document.getElementById('grade-percentage').innerHTML = playerGrade
-    document.getElementById('wrong-answers').innerHTML = wrongAttempt
-    document.getElementById('right-answers').innerHTML = playerScore
+    document.getElementById('grade-percentage').textContent = playerGrade
+    document.getElementById('wrong-answers').textContent = wrongAttempt
+    document.getElementById('right-answers').textContent = playerScore
     document.getElementById('score-modal').style.display = "flex"
+    document.getElementById('restart-button').focus()
 
 }
 
@@ -383,9 +409,11 @@ function closeScoreModal() {
     shuffledQuestions = []
     NextQuestion(indexNumber)
     document.getElementById('score-modal').style.display = "none"
+    focusFirstOption() // Το κουμπί επανεκκίνησης κρύφτηκε· η εστίαση πάει στη νέα ερώτηση
 }
 
 // Συνάρτηση για το κλείσιμο του warning modal
 function closeOptionModal() {
     document.getElementById('option-modal').style.display = "none"
+    document.getElementById('next-button').focus() // Επιστροφή της εστίασης στο κουμπί που άνοιξε το modal
 }

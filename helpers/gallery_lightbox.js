@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevBtn = document.querySelector('.lightbox .prev');
 
     let currentIndex = 0; // Δείκτης της τρέχουσας εικόνας
+    let opener = null; // Το στοιχείο που άνοιξε το lightbox, για να του επιστραφεί η εστίαση
+
+    const isOpen = () => lightbox.style.display === 'flex';
 
     /**
      * Εμφανίζει την εικόνα με index στο lightbox
@@ -22,39 +25,73 @@ document.addEventListener('DOMContentLoaded', () => {
     function showImage(index) {
         const img = galleryImages[index];
         lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
         lightboxCaption.textContent = img.alt;
         currentIndex = index;
         lightbox.style.display = 'flex';
     }
 
-    // Όταν γίνεται click σε κάθε εικόνα, εμφανίζουμε το lightbox
+    // Ανοίγει το lightbox και μεταφέρει την εστίαση μέσα σε αυτό
+    function openLightbox(index, trigger) {
+        opener = trigger;
+        showImage(index);
+        closeBtn.focus();
+    }
+
+    // Κλείνει το lightbox και επιστρέφει την εστίαση στην εικόνα που το άνοιξε
+    function closeLightbox() {
+        lightbox.style.display = 'none';
+        if (opener) opener.focus();
+    }
+
+    function step(delta) {
+        showImage((currentIndex + delta + galleryImages.length) % galleryImages.length);
+    }
+
+    // Κάθε εικόνα ανοίγει με click ή με Enter/Space (εστιάζεται με Tab)
     galleryImages.forEach((img, index) => {
-        img.addEventListener('click', () => {
-            showImage(index);
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.addEventListener('click', () => openLightbox(index, img));
+        img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLightbox(index, img);
+            }
         });
     });
 
-    // Όταν πατηθεί το κουμπί κλεισίματος
-    closeBtn.addEventListener('click', () => {
-        lightbox.style.display = 'none';
-    });
-
-    // Όταν πατηθεί το κουμπί επόμενης εικόνας
-    nextBtn.addEventListener('click', () => {
-        currentIndex = (currentIndex + 1) % galleryImages.length;
-        showImage(currentIndex);
-    });
-
-    // Όταν πατηθεί το κουμπί προηγούμενης εικόνας
-    prevBtn.addEventListener('click', () => {
-        currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
-        showImage(currentIndex);
-    });
+    closeBtn.addEventListener('click', closeLightbox);
+    nextBtn.addEventListener('click', () => step(1));
+    prevBtn.addEventListener('click', () => step(-1));
 
     // Κλείσιμο του lightbox όταν πατηθεί το background
     lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) {
-            lightbox.style.display = 'none';
+            closeLightbox();
+        }
+    });
+
+    // Πληκτρολόγιο: Esc κλείνει, ←/→ αλλάζουν εικόνα, Tab κυκλώνει μέσα στο lightbox
+    document.addEventListener('keydown', (e) => {
+        if (!isOpen()) return;
+        if (e.key === 'Escape') {
+            closeLightbox();
+        } else if (e.key === 'ArrowRight') {
+            step(1);
+        } else if (e.key === 'ArrowLeft') {
+            step(-1);
+        } else if (e.key === 'Tab') {
+            const focusable = [closeBtn, prevBtn, nextBtn];
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
 });
