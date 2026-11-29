@@ -330,20 +330,23 @@ body {
 ---------------------------------------------------*/
 
 .game-quiz-container{
-    width: 40rem;
-    height: 30rem;
+    width: 46rem;
+    max-width: 92%;
+    min-height: 30rem;          /* μεγαλώνει ελεύθερα όταν η ερώτηση ή οι επιλογές είναι μεγάλες */
+    height: auto;
     background-color: lightsalmon;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    box-sizing: border-box;
     border-radius: 30px;
-    flex-wrap: wrap;        /* Επιτρέπει να πάνε σε επόμενη γραμμή αντί να "στριμώχνονται" */
 }
 
 .game-details-container{
     width: 80%;
-    height: 4rem;
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -356,47 +359,53 @@ body {
 }
 
 .game-question-container{
-    width: 80%;
-    height: 7rem;
+    width: 90%;
+    min-height: 5rem;
+    height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 2px solid darkgray;
     border-radius: 25px;
     margin: 0 auto;
+    padding: 0.8rem 1.2rem;
+    box-sizing: border-box;
 }
 
 .game-question-container h2{
     font-size: 1.1rem;
+    line-height: 1.4;
     text-align: center;
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
+/* Οι επιλογές μπαίνουν σε μία στήλη, ώστε οι μακριές προτάσεις να έχουν πλάτος και να τυλίγονται σε 2-3 γραμμές */
 .game-options-container{
-    width: 80%;
-    height: 12rem;
+    width: 90%;
+    height: auto;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-around;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
 }
 
 .game-options-container span{
-    width: 45%;
-    min-height: 3rem;     /* ελάχιστο ύψος */
-    height: auto;          /* επιτρέπει να ψηλώσει όσο χρειάζεται */
+    width: 100%;
+    min-height: 3rem;
+    height: auto;
     border: 2px solid darkgray;
     border-radius: 20px;
     margin: 0;
     display: flex;
-    align-items: center;
+    align-items: stretch;      /* το label γεμίζει όλο το πλαίσιο, άρα όλη η επιλογή είναι κλικαμπλ */
     justify-content: center;
-    padding: 6px;          /* να έχει λίγο "ανάσα" μέσα */
     box-sizing: border-box;
 }
 span label{
-    width: 100%;
-    min-height: 5rem;
+    flex: 1;
+    min-width: 0;
+    min-height: 3rem;
     height: auto;
     display: flex;
     align-items: center;
@@ -404,21 +413,31 @@ span label{
     cursor: pointer;
     transition: transform 0.3s;
     font-weight: 600;
+    line-height: 1.35;
     color: rgb(22, 22, 22);
 
-    white-space: normal;    /* Επιτρέπει αλλαγή γραμμής */
-    word-wrap: break-word;  /* Αν χρειαστεί, "σπάει" μεγάλες λέξεις */
-    text-align: center;     /* Κέντρο για multiline */
-    padding: 10px;
+    white-space: normal;       /* Επιτρέπει αλλαγή γραμμής */
+    overflow-wrap: anywhere;   /* Αν χρειαστεί, "σπάει" πολύ μεγάλες λέξεις */
+    text-align: center;
+    padding: 10px 14px;
     box-sizing: border-box;
+    border-radius: 18px;
 }
 
 span label:hover{
-    -ms-transform: scale(1.12);
-    -webkit-transform: scale(1.12);
-    transform: scale(1.12);
+    -ms-transform: scale(1.02);
+    -webkit-transform: scale(1.02);
+    transform: scale(1.02);
     color: white;
     margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+    span label,
+    span label:hover{
+        transition: none;
+        transform: none;
+    }
 }
 
 /* Τα radio buttons κρύβονται μόνο οπτικά, ώστε να παραμένουν προσβάσιμα με πληκτρολόγιο και screen reader */
@@ -438,14 +457,14 @@ input[type="radio"] {
 input[type="radio"]:focus-visible + label {
     outline: 3px solid #00b3ff;
     outline-offset: 2px;
-    border-radius: 25px;
+    border-radius: 18px;
 }
 
 
 input[type="radio"]:checked + label {
     background: paleturquoise;
     color: black;
-    border-radius: 25px;
+    border-radius: 18px;
 }
 
 .next-button-container{
@@ -474,38 +493,46 @@ input[type="radio"]:checked + label {
     top: 0;
     width: 100%; 
     height: 100%; 
-    overflow: auto; 
+    overflow: auto;            /* σε μικρές οθόνες το modal κυλά αντί να κόβεται */
+    padding: 1rem;
+    box-sizing: border-box;
     background-color: rgb(0,0,0); 
     background-color: rgba(0,0,0,0.4); 
     flex-direction: column;
     align-items: center;
-    justify-content: center; 
     -webkit-animation: fadeIn 1.2s ease-in-out;
     animation: fadeIn 1.2s ease-in-out;
 }
 
 .modal-content-container{
-    height: 20rem;
+    margin: auto;              /* κεντράρει με ασφάλεια: αν το περιεχόμενο είναι ψηλό δεν κόβεται η κορυφή */
+    min-height: 15rem;
+    height: auto;
     width: 25rem;
+    max-width: 100%;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
     background-color: rgb(43, 42, 42);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-around;
+    gap: 1rem;
     border-radius: 25px;
 }
 
 .modal-content-container h2{
     font-size: 1.3rem;
-    margin-top: 12%;
-    height: 3rem;
+    margin: 0;
+    height: auto;
     color: lightgray;
     text-align: center;
 }
 
 .grade-details{
     width: 15rem;
-    height: 10rem;
+    max-width: 100%;
+    height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -515,10 +542,11 @@ input[type="radio"]:checked + label {
 .grade-details p{
     color: white;
     text-align: center;
+    margin: 0.4rem 0;
 }
 
 .modal-button-container{
-    height: 2rem;
+    min-height: 2rem;
     width: 100%;
     display: flex;
     align-items: center;
@@ -538,29 +566,38 @@ input[type="radio"]:checked + label {
     background-color: rgb(83, 82, 82);
 }
 
-@media(min-width : 350px) and (max-width : 700px){
+@media(max-width : 700px){
    .game-quiz-container{
-       width: 90%;
-       height: 80vh;
+       width: 94%;
+       max-width: 94%;
+       min-height: 0;
+       padding: 1rem 0;
+    }
+    .game-details-container{
+        width: 94%;
     }
     .game-details-container p{
         font-size: 1rem;
     }
 
     .game-question-container{
-        height: 3rem;
+        width: 94%;
+        padding: 0.6rem 0.8rem;
     }
 
     .game-question-container h2{
-        font-size: 0.9rem;
+        font-size: 1rem;
      }
 
-    .game-options-container span{
-        width: 90%;
+    .game-options-container{
+        width: 94%;
+    }
+    .game-options-container span label{
+        font-size: 0.95rem;
+        padding: 8px 10px;
     }
     .modal-content-container{
-        width: 90%;
-        height: 25rem;
+        width: 100%;
     }
     .modal-content-container h2{
         font-size: 1.2rem;
