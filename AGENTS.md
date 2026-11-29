@@ -45,6 +45,8 @@ Greek is the default and the source of truth: the Greek text stays in the HTML. 
 - The `EL | EN` buttons are one `<li class="lang-li">` at the end of `.nav-links` on every page (same markup, so it is also in
   the mobile menu). Load order in `<head>`: `i18n-en.js`, then `i18n.js`, both `defer`, before the other scripts.
 - Do not translate the page names in the nav (Home, About, Theory, Quiz, Thesis, Contact); the thesis text refers to them.
+- Quiz: each question in `helpers/quiz.js` has an `en` object (`question`, `optionA` to `optionD`) next to the Greek fields; `correctOption` is shared, so
+  the answer cannot differ between languages. `renderQuestionText()` re-renders the shown question on `languagechange`.
 - A missing English key silently falls back to Greek, so check a page in EN mode for leftover Greek after adding text.
 
 ## Rules
