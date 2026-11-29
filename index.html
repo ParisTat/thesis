@@ -12,6 +12,7 @@
 	<link rel="stylesheet" type="text/css" href="style.css">
 	<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
 	<script defer src="helpers/burger.js"></script>
+	<script defer src="helpers/hero_video.js"></script>
 	<script defer src="helpers/home_slider.js"></script>
 </head>
 
@@ -19,13 +20,18 @@
 
 	<div class="hero home-hero">
 
+<video class="hero-bg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="images/black-hole-ani-poster.webp" width="640" height="640">
+	<source src="images/black-hole-ani.webm" type="video/webm">
+	<source src="images/black-hole-ani.mp4" type="video/mp4">
+</video>
+
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Hero Navigation Menu (πάνω μέρος)
 ============================================ -->
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Burger κουμπί -->
 			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">
@@ -76,7 +82,7 @@
 		<section class="fullpage-slider">
 
 			<!-- About Slide -->
-			<div class="fp-slide" style="background-image: url('images/about-bg.jpg');">
+			<div class="fp-slide" style="background-image: url('images/about-bg.webp');">
     			<div class="slide-content">
      				<h2>ℹ️ Σχετικά με το Project</h2>
      				<p>Μάθε για τον σκοπό, την τεχνολογία και τη δομή της ιστοσελίδας.</p>
@@ -85,7 +91,7 @@
     		</div>
 
 			<!-- Theory Slide -->
-			<div class="fp-slide" style="background-image: url('images/theory-bg.jpg');">
+			<div class="fp-slide" style="background-image: url('images/theory-bg.webp');">
     			<div class="slide-content">
      				<h2>🌌 Θεωρία Μαύρων Τρυπών</h2>
      				<p>Μάθε για τη δημιουργία, τα χαρακτηριστικά και τα φαινόμενα που τις περιβάλλουν.</p>
@@ -94,7 +100,7 @@
     		</div>
 		
 			<!-- Quiz Slide -->
- 			<div class="fp-slide" style="background-image: url('images/quiz-bg.jpg');">
+ 			<div class="fp-slide" style="background-image: url('images/quiz-bg.webp');">
     			<div class="slide-content">
      				<h2>🎓 Quiz για εξάσκηση</h2>
      				<p>Δοκίμασε τις γνώσεις σου με ερωτήσεις σχετικές με τη θεωρία των μαύρων τρυπών!</p>
@@ -103,7 +109,7 @@
     		</div>
 
 			<!-- Thesis Slide -->
-  			<div class="fp-slide" style="background-image: url('images/thesis-bg.jpg');">
+  			<div class="fp-slide" style="background-image: url('images/thesis-bg.webp');">
     			<div class="slide-content">
       				<h2>📘 Διπλωματική Εργασία</h2>
       				<p>Δες θεωρία, εξισώσεις και αριθμητικά αποτελέσματα από την εργασία.</p>
@@ -112,7 +118,7 @@
     		</div>
 
 			 <!-- Contact Slide -->
-  			<div class="fp-slide" style="background-image: url('images/contact-bg.jpg');">
+  			<div class="fp-slide" style="background-image: url('images/contact-bg.webp');">
     			<div class="slide-content">
       				<h2>✉️ Επικοινώνησε μαζί μου</h2>
 		      	<p>Έχεις απορίες ή προτάσεις; Μη διστάσεις να έρθεις σε επαφή.</p>
