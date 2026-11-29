@@ -393,3 +393,29 @@ function closeOptionModal() {
     document.getElementById('option-modal').style.display = "none"
     document.getElementById('next-button').focus() // Επιστροφή της εστίασης στο κουμπί που άνοιξε το modal
 }
+// Πληκτρολόγιο στα modals: το Tab μένει μέσα στο ανοιχτό modal και το Esc κλείνει το modal προειδοποίησης
+// (το modal του σκορ κλείνει μόνο με το κουμπί, γιατί επανεκκινεί το παιχνίδι)
+document.addEventListener("keydown", (e) => {
+    const modal = ['score-modal', 'option-modal']
+        .map((id) => document.getElementById(id))
+        .find((m) => m && m.style.display === "flex")
+    if (!modal) return
+    if (e.key === "Escape" && modal.id === 'option-modal') {
+        e.preventDefault()
+        closeOptionModal()
+    } else if (e.key === "Tab") {
+        const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])')
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (!modal.contains(document.activeElement)) {
+            e.preventDefault()
+            first.focus()
+        } else if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault()
+            last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault()
+            first.focus()
+        }
+    }
+})
