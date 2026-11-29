@@ -197,11 +197,14 @@ nav.active .hamburger::after {
         align-items: center; /* Κεντραρισμός οριζόντιος */
         gap: 35px; /* Μεγάλο κενό μεταξύ links */
         padding: 40px 20px;
-        transition: transform 0.3s;
+        transition: transform 0.3s, visibility 0s 0.3s;
+        visibility: hidden; /* Κλειστό menu: οι σύνδεσμοι δεν παίρνουν εστίαση ούτε διαβάζονται */
     }
 
     nav.active .nav-links {
         transform: translateX(-50%) translateX(0); /* Εμφάνιση στο κέντρο */
+        visibility: visible;
+        transition: transform 0.3s, visibility 0s;
     }
 
     .nav-links li {

@@ -8,11 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.querySelector('.overlay');
 
     if (menuToggle && nav && overlay) {
-        // Ανοίγει ή κλείνει το menu και ενημερώνει το aria-expanded και την ετικέτα του κουμπιού
+        // Ανοίγει ή κλείνει το menu και ενημερώνει το aria-expanded (η ετικέτα «Μενού» μένει σταθερή)
         function setMenuOpen(open) {
             nav.classList.toggle('active', open);
             menuToggle.setAttribute('aria-expanded', String(open));
-            menuToggle.setAttribute('aria-label', open ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού');
             // Αν το menu είναι ενεργό, απενεργοποιούμε το scroll της σελίδας
             document.body.style.overflow = open ? 'hidden' : 'auto';
         }
