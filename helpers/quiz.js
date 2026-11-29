@@ -335,7 +335,15 @@ function handleNextQuestion() {
         }
         resetOptionBackground()
         setAnswerLocked(false)
+        // Το κουμπί που είχε την εστίαση απενεργοποιήθηκε, οπότε την επιστρέφουμε στην πρώτη επιλογή (όχι όταν ανοίγει το modal του σκορ)
+        if (document.getElementById('score-modal').style.display !== "flex") focusFirstOption()
     }, 1000);
+}
+
+// Εστίαση στην πρώτη επιλογή της τρέχουσας ερώτησης, για χρήστες πληκτρολογίου
+function focusFirstOption() {
+    const firstOption = document.getElementsByName("option")[0]
+    if (firstOption) firstOption.focus()
 }
 
 // Κλειδώνει ή ξεκλειδώνει τις επιλογές και το κουμπί "Επόμενη ερώτηση"
@@ -401,6 +409,7 @@ function closeScoreModal() {
     shuffledQuestions = []
     NextQuestion(indexNumber)
     document.getElementById('score-modal').style.display = "none"
+    focusFirstOption() // Το κουμπί επανεκκίνησης κρύφτηκε· η εστίαση πάει στη νέα ερώτηση
 }
 
 // Συνάρτηση για το κλείσιμο του warning modal
