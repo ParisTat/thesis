@@ -32,7 +32,7 @@
 			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
-			<button class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -40,9 +40,9 @@
 				<!-- Σύνδεσμος για την αρχική σελίδα -->
 				<li><a href="../index.html">Home</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "About" με μορφοποίηση -->
-				<li><a href="About.html"">About</a></li>
+				<li><a href="About.html">About</a></li>
                 <!-- Σύνδεσμος για τη σελίδα "Theory" -->
-                 <li><a href="Theory.html"class="active-page">Theory</a></li>
+                 <li><a href="Theory.html" class="active-page">Theory</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Quiz" -->
 				<li><a href="Quiz.html">Quiz</a></li>				
 				<!-- Σύνδεσμος για τη σελίδα "Thesis" -->
@@ -127,14 +127,14 @@
               </p>
               <!-- Image slider με buttons -->
               <div class="image-slider">
-                  <button class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
+                  <button type="button" class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
 
                   <div class="slider-images">
                       <img src="../images/Supernova_gif.gif" alt="Gif έκρηξης Supernova" class="active">
                       <img src="../images/after-supernova.jpg" alt="After Supernova">
                   </div>
 
-                  <button class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
+                  <button type="button" class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
               </div>
           </div>
         </section>
@@ -404,22 +404,21 @@
         </section>
 
         </div>
-    </div>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Lightbox για Εικόνες (Προαιρετικό)
 ============================================ -->
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή εικόνας">
-        <button class="close" aria-label="Κλείσιμο">&times;</button>
-        <button class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
-        <img id="lightbox-img" src="" alt="">
+        <button type="button" class="close" aria-label="Κλείσιμο">&times;</button>
+        <button type="button" class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
         <div id="lightboxCaption" class="caption"></div>
-        <button class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
+        <button type="button" class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
     </div>
 
 <!-- Κουμπί επιστροφής στην αρχή της σελίδας-->    
-    <button id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή">↑</button>
+    <button type="button" id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή">↑</button>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Footer

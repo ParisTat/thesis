@@ -29,7 +29,7 @@
 			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Burger κουμπί -->
-			<button class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -80,7 +80,7 @@
 
                 <!-- Κουμπί για να συνεχίσει ο χρήστης -->
                 <div class="modal-button-container">
-                    <button id="restart-button" onclick="closeScoreModal()">Επανεκκίνηση Quiz</button>
+                    <button type="button" id="restart-button" onclick="closeScoreModal()">Επανεκκίνηση Quiz</button>
                 </div>
 
             </div>
@@ -98,7 +98,7 @@
 
             <!-- Ενότητα Ερώτησης -->
             <div class="game-question-container">
-                <h2 id="display-question" aria-live="polite"></h2>
+                <h2 id="display-question" aria-live="polite">Φόρτωση ερώτησης…</h2>
             </div>
 
             <!-- Ενότητα Επιλογών Απάντησης -->
@@ -110,7 +110,7 @@
                          <h2 id="option-modal-title">Παρακαλώ επιλέξτε μία επιλογή</h2>
 
                          <div class="modal-button-container">
-                            <button id="option-modal-button" onclick="closeOptionModal()">Συνέχεια</button>
+                            <button type="button" id="option-modal-button" onclick="closeOptionModal()">Συνέχεια</button>
                         </div>
 
                     </div>
@@ -148,13 +148,14 @@
 
             <!-- Κουμπί για την επόμενη ερώτηση -->
             <div class="next-button-container">
-                <button id="next-button" onclick="handleNextQuestion()">Επόμενη ερώτηση</button>
+                <button type="button" id="next-button" onclick="handleNextQuestion()">Επόμενη ερώτηση</button>
             </div>
 
 
 
             </div>
         </div>    
+        </div>
     </main>
     
     
