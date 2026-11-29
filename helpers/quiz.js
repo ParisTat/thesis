@@ -345,28 +345,41 @@ function unCheckRadioButtons() {
     }
 }
 
+// Το σχόλιο του τελικού σκορ (key + ελληνικό κείμενο), ώστε να ξαναγράφεται όταν αλλάζει η γλώσσα
+let lastRemark = null
+
+function showRemark() {
+    if (lastRemark) document.getElementById('remarks').textContent = window.i18n.t(lastRemark.key, lastRemark.greek)
+}
+document.addEventListener("languagechange", showRemark)
+
 // Συνάρτηση για όταν έχουν απαντηθεί όλες οι ερωτήσεις
 function handleEndGame() {
+    let remarkKey = null
     let remark = null
     let remarkColor = null
 
     // Έλεγχος για την απόδοση του παίκτη και επιλογή αντίστοιχου χρώματος στο σχόλιο
     if (playerScore <= 3) {
+        remarkKey = "quiz.remark.bad"
         remark = "Κακή Βαθμολογία! Συνέχισε την προσπάθεια."
         remarkColor = "red"
     }
     else if (playerScore >= 4 && playerScore < 7) {
+        remarkKey = "quiz.remark.mid"
         remark = "Μέτρια Βαθμολογία. Μπορείς και καλύτερα."
         remarkColor = "orange"
     }
     else if (playerScore >= 7) {
+        remarkKey = "quiz.remark.good"
         remark = "Συγχαρητήρια! Συνέχισε την καλή δουλειά!"
         remarkColor = "green"
     }
     const playerGrade = (playerScore / QUESTIONS_PER_ROUND) * 100
 
     // Δεδομένα για την εμφάνιση στον πίνακα του σκορ
-    document.getElementById('remarks').textContent = remark
+    lastRemark = { key: remarkKey, greek: remark }
+    showRemark()
     document.getElementById('remarks').style.color = remarkColor
     document.getElementById('grade-percentage').textContent = playerGrade
     document.getElementById('wrong-answers').textContent = wrongAttempt

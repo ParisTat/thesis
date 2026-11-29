@@ -6,12 +6,15 @@
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title>Θεωρία | Μαύρες Τρύπες</title>
+		<title data-i18n="meta.theory.title">Θεωρία | Μαύρες Τρύπες</title>
+		<meta name="description" content="Θεωρία των μαύρων τρυπών: δημιουργία, είδη, δομή, επιστημονικό υπόβαθρο και φαινόμενα, με εικόνες και gallery." data-i18n-attr="content:meta.theory.desc">
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
 		<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
 		<link rel="stylesheet" type="text/css" href="../style.css">
 		<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
+		<script defer src="../helpers/i18n-en.js"></script>
+		<script defer src="../helpers/i18n.js"></script>
 		<script defer src="../helpers/burger.js"></script>
 		<script defer src="../helpers/hero_video.js"></script>
     <!-- Σύνδεση με το εξωτερικό JavaScript αρχείο για sliding images-->
@@ -34,10 +37,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο" data-i18n-attr="alt:nav.logo"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
-			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Μενού" data-i18n-attr="aria-label:nav.menu" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -54,6 +57,13 @@
 				<li><a href="Thesis.html">Thesis</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
 				<li><a href="Contact.html">Contact</a></li>
+				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
+				<li class="lang-li">
+					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
+						<button type="button" class="lang-btn" data-lang="el" lang="el" aria-pressed="true" aria-label="Ελληνικά" data-i18n-attr="aria-label:lang.el">EL</button>
+						<button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English" data-i18n-attr="aria-label:lang.en">EN</button>
+					</div>
+				</li>
 			</ul>
 
 			<!-- Overlay για blur effect -->
@@ -102,7 +112,7 @@
                   Αν οτιδήποτε περάσει αυτό το όριο, δεν μπορεί να επιστρέψει ποτέ πίσω.
               </p>
               <div class="img-center">
-              <img src="../images/singularity.gif" width="288" height="216" loading="lazy" alt="Απεικόνιση singularity και ορίζοντα γεγονότων">
+              <img src="../images/singularity.gif" width="288" height="216" loading="lazy" alt="Απεικόνιση singularity και ορίζοντα γεγονότων" data-i18n-attr="alt:theory.alt.singularity">
               </div>
           </div>
         </section> 
@@ -141,14 +151,14 @@
               </div>
               <!-- Image slider με buttons -->
               <div class="image-slider">
-                  <button type="button" class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
+                  <button type="button" class="prev" aria-label="Προηγούμενη εικόνα" data-i18n-attr="aria-label:ui.prev">&#10094;</button>
 
                   <div class="slider-images">
-                      <img src="../images/Supernova.webp" width="640" height="360" alt="Gif έκρηξης Supernova" class="active">
+                      <img src="../images/Supernova.webp" width="640" height="360" alt="Gif έκρηξης Supernova" data-i18n-attr="alt:theory.alt.supernova" class="active">
                       <img src="../images/after-supernova.webp" width="1280" height="960" alt="After Supernova">
                   </div>
 
-                  <button type="button" class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
+                  <button type="button" class="next" aria-label="Επόμενη εικόνα" data-i18n-attr="aria-label:ui.next">&#10095;</button>
               </div>
           </div>
         </section>
@@ -215,7 +225,7 @@
         </section>
         
         <div class="img-center">
-              <img src="../images/mass-comparison-of-black-holes.webp" width="1600" height="900" loading="lazy" alt="Σύγκριση της μάζας και του μεγέθους των διαφορετικών ειδών μαύρων τρυπών">
+              <img src="../images/mass-comparison-of-black-holes.webp" width="1600" height="900" loading="lazy" alt="Σύγκριση της μάζας και του μεγέθους των διαφορετικών ειδών μαύρων τρυπών" data-i18n-attr="alt:theory.alt.masses">
         </div>
 
         <!-- === Section 4: Δομή και Συστατικά === -->
@@ -303,7 +313,7 @@
 
         <div class="diagram-container">
             <h3>Διάγραμμα Δομής Μαύρης Τρύπας</h3>
-            <img src="../images/blackhole-structure-diagram.png" width="850" height="545" loading="lazy" alt="Δομή Μαύρης Τρύπας">
+            <img src="../images/blackhole-structure-diagram.png" width="850" height="545" loading="lazy" alt="Δομή Μαύρης Τρύπας" data-i18n-attr="alt:theory.alt.structure">
             <p class="caption">
                 Το διάγραμμα απεικονίζει τα βασικά μέρη μιας μαύρης τρύπας, τον Ορίζοντα Γεγονότων και τη Μοναδικότητα, καθώς και τον Δίσκο Συσσώρευσης και την Εργόσφαιρα (για περιστρεφόμενες μαύρες τρύπες) που την περιβάλλουν.
             </p>
@@ -346,7 +356,7 @@
               </div>
 
                 <div class="diagram-container">
-                  <img src="../images/gravity-relation.jpg" width="730" height="576" loading="lazy" alt="Καμπύλωση του Χωροχρόνου">               
+                  <img src="../images/gravity-relation.jpg" width="730" height="576" loading="lazy" alt="Καμπύλωση του Χωροχρόνου" data-i18n-attr="alt:theory.alt.spacetime">               
 
               <p class="caption">
                   Η μάζα καμπυλώνει τον χωροχρόνο. Όσο μεγαλύτερη η μάζα, τόσο βαθύτερη η καμπύλωση.
@@ -413,7 +423,7 @@
 
               <div class="diagram-container">
                   <h3>Απεικόνιση Βαρυτικού Φακού</h3>
-                  <img src="../images/gravitational-lens.webp" width="1600" height="1040" loading="lazy" alt="Βαρυτικός Φακός">
+                  <img src="../images/gravitational-lens.webp" width="1600" height="1040" loading="lazy" alt="Βαρυτικός Φακός" data-i18n-attr="alt:theory.alt.lens">
                   <p class="caption">
                       Το φως από μακρινά αντικείμενα λυγίζει γύρω από τη μαύρη τρύπα, δημιουργώντας 
                       παραμορφώσεις, δαχτυλίδια ή πολλαπλές εικόνες του ίδιου αντικειμένου.
@@ -432,18 +442,18 @@
                   μπορείς να επισκεφθείς την ενότητα της διπλωματικής μου εργασίας.
               </p>
               <div class="outro-buttons">
-                  <a href="Thesis.html" class="outro-button">Μελέτησε την Διπλωματική</a>
-                  <a href="Quiz.html" class="outro-button">Δοκίμασε τις Γνώσεις σου</a>
+                  <a href="Thesis.html" class="outro-button" data-i18n="theory.btn.thesis">Μελέτησε την Διπλωματική</a>
+                  <a href="Quiz.html" class="outro-button" data-i18n="theory.btn.quiz">Δοκίμασε τις Γνώσεις σου</a>
               </div>
           </div>
         </section>
 
         <!--Gallery-->
         <section class="gallery-section">
-            <h2>Gallery: Το Σύμπαν των Μαύρων Τρυπών</h2>
+            <h2 data-i18n="theory.gallery.title">Gallery: Το Σύμπαν των Μαύρων Τρυπών</h2>
             <div class="gallery-grid">
-                <img src="../images/gallery1-thumb.webp" data-full="../images/gallery1.webp" width="480" height="480" loading="lazy" alt="Κατάρρευση Άστρου">
-                <img src="../images/gallery2-thumb.webp" data-full="../images/gallery2.webp" width="480" height="474" loading="lazy" alt="Βαρυτικός Φακός">
+                <img src="../images/gallery1-thumb.webp" data-full="../images/gallery1.webp" width="480" height="480" loading="lazy" alt="Κατάρρευση Άστρου" data-i18n-attr="alt:theory.alt.collapse">
+                <img src="../images/gallery2-thumb.webp" data-full="../images/gallery2.webp" width="480" height="474" loading="lazy" alt="Βαρυτικός Φακός" data-i18n-attr="alt:theory.alt.lens">
                 <img src="../images/gallery3-thumb.webp" data-full="../images/gallery3.webp" width="480" height="480" loading="lazy" alt="Accretion Disk Animation">
                 <img src="../images/gallery4-thumb.webp" data-full="../images/gallery4.webp" width="480" height="480" loading="lazy" alt="Event Horizon Telescope Image">
                 <img src="../images/gallery5-thumb.webp" data-full="../images/gallery5.webp" width="480" height="270" loading="lazy" alt="Simulation Black Hole">
@@ -457,16 +467,16 @@
      ΕΝΟΤΗΤΑ: Lightbox για Εικόνες (Προαιρετικό)
 ============================================ -->
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή εικόνας">
-        <button type="button" class="close" aria-label="Κλείσιμο">&times;</button>
-        <button type="button" class="prev" aria-label="Προηγούμενη εικόνα">&#10094;</button>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή εικόνας" data-i18n-attr="aria-label:theory.lightbox">
+        <button type="button" class="close" aria-label="Κλείσιμο" data-i18n-attr="aria-label:ui.close">&times;</button>
+        <button type="button" class="prev" aria-label="Προηγούμενη εικόνα" data-i18n-attr="aria-label:ui.prev">&#10094;</button>
         <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
         <div id="lightboxCaption" class="caption"></div>
-        <button type="button" class="next" aria-label="Επόμενη εικόνα">&#10095;</button>
+        <button type="button" class="next" aria-label="Επόμενη εικόνα" data-i18n-attr="aria-label:ui.next">&#10095;</button>
     </div>
 
 <!-- Κουμπί επιστροφής στην αρχή της σελίδας-->    
-    <button type="button" id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή">↑</button>
+    <button type="button" id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή" data-i18n-attr="title:ui.top;aria-label:ui.top">↑</button>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Footer

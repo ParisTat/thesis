@@ -45,6 +45,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (opener) opener.focus();
     }
 
+    // Αν αλλάξει η γλώσσα όσο είναι ανοιχτό το lightbox, ενημερώνεται η λεζάντα (το alt των εικόνων μεταφράζεται από το i18n)
+    document.addEventListener('languagechange', () => {
+        if (!isOpen()) return;
+        const img = galleryImages[currentIndex];
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+    });
+
     function step(delta) {
         showImage((currentIndex + delta + galleryImages.length) % galleryImages.length);
     }

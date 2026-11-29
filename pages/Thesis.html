@@ -5,12 +5,15 @@
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title>Διπλωματική | Μαύρες Τρύπες</title>
+		<title data-i18n="meta.thesis.title">Διπλωματική | Μαύρες Τρύπες</title>
+		<meta name="description" content="Η διπλωματική εργασία του Πάρι-Ραφαήλ Ταταρίδη (ΕΜΠ, ΣΕΜΦΕ) για τις μαύρες τρύπες, σε PDF." data-i18n-attr="content:meta.thesis.desc">
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
 		<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
 		<link rel="stylesheet" type="text/css" href="../style.css">
 		<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
+		<script defer src="../helpers/i18n-en.js"></script>
+		<script defer src="../helpers/i18n.js"></script>
 		<script defer src="../helpers/burger.js"></script>
 		<script defer src="../helpers/hero_video.js"></script>
 	</head>
@@ -29,10 +32,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο" data-i18n-attr="alt:nav.logo"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
-			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Μενού" data-i18n-attr="aria-label:nav.menu" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -49,6 +52,13 @@
 				<li><a href="Thesis.html" class="active-page">Thesis</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
 				<li><a href="Contact.html">Contact</a></li>
+				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
+				<li class="lang-li">
+					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
+						<button type="button" class="lang-btn" data-lang="el" lang="el" aria-pressed="true" aria-label="Ελληνικά" data-i18n-attr="aria-label:lang.el">EL</button>
+						<button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English" data-i18n-attr="aria-label:lang.en">EN</button>
+					</div>
+				</li>
 			</ul>
 			<!-- Overlay για blur effect -->
 			<div class="overlay"></div>
@@ -60,18 +70,18 @@
 
 		<div class="container2" id="transitionIn">
 
-		<h1 class="page-title page-title-small">Διπλωματική εργασία</h1>
+		<h1 class="page-title page-title-small" data-i18n="thesis.title">Διπλωματική εργασία</h1>
 
 		<!-- Κουμπί που φαίνεται πάντα: τα κινητά δεν δείχνουν το PDF μέσα στη σελίδα -->
 		<div class="outro-buttons">
-			<a class="outro-button" href="../%CE%94%CE%99%CE%A0%CE%9B%CE%A9%CE%9C%CE%91%CE%A4%CE%99%CE%9A%CE%97%20%CE%A4%CE%91%CE%A4%CE%91%CE%A1%CE%99%CE%94%CE%97%CE%A3%20%CE%A0%CE%91%CE%A1%CE%99%CE%A3-%CE%A1%CE%91%CE%A6%CE%91%CE%97%CE%9B.pdf" target="_blank" rel="noopener">Άνοιγμα / λήψη του PDF (16 MB)</a>
+			<a class="outro-button" href="../%CE%94%CE%99%CE%A0%CE%9B%CE%A9%CE%9C%CE%91%CE%A4%CE%99%CE%9A%CE%97%20%CE%A4%CE%91%CE%A4%CE%91%CE%A1%CE%99%CE%94%CE%97%CE%A3%20%CE%A0%CE%91%CE%A1%CE%99%CE%A3-%CE%A1%CE%91%CE%A6%CE%91%CE%97%CE%9B.pdf" target="_blank" rel="noopener" data-i18n="thesis.open">Άνοιγμα / λήψη του PDF (16 MB)</a>
 		</div>
 
 		<br>
 
 		<!-- Ενσωματωμένη προβολή του PDF από το ενσωματωμένο πρόγραμμα προβολής του browser, μόνο σε φαρδιές οθόνες (βλ. style.css) -->
 		<iframe
-			src="../ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf" id="myPDF" loading="lazy" title="Διπλωματική εργασία (PDF)">
+			src="../ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf" id="myPDF" loading="lazy" title="Διπλωματική εργασία (PDF)" data-i18n-attr="title:thesis.frame">
 		</iframe>
 
 	</div>

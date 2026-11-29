@@ -5,12 +5,15 @@
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title>Contact | Μαύρες Τρύπες</title>
+		<title data-i18n="meta.contact.title">Contact | Μαύρες Τρύπες</title>
+		<meta name="description" content="Επικοινωνία με τον Πάρι-Ραφαήλ Ταταρίδη, δημιουργό της ιστοσελίδας για τις μαύρες τρύπες: φόρμα επαφής και LinkedIn." data-i18n-attr="content:meta.contact.desc">
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
 		<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
 		<link rel="stylesheet" type="text/css" href="../style.css">
 		<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
+		<script defer src="../helpers/i18n-en.js"></script>
+		<script defer src="../helpers/i18n.js"></script>
 		<script defer src="../helpers/burger.js"></script>
 	<script defer src="../helpers/hero_video.js"></script>
 		<script defer src="../helpers/contact_form.js"></script>
@@ -31,10 +34,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο" data-i18n-attr="alt:nav.logo"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
-			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Μενού" data-i18n-attr="aria-label:nav.menu" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -51,6 +54,13 @@
 				<li><a href="Thesis.html">Thesis</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
 				<li><a href="Contact.html" class="active-page">Contact</a></li>
+				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
+				<li class="lang-li">
+					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
+						<button type="button" class="lang-btn" data-lang="el" lang="el" aria-pressed="true" aria-label="Ελληνικά" data-i18n-attr="aria-label:lang.el">EL</button>
+						<button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English" data-i18n-attr="aria-label:lang.en">EN</button>
+					</div>
+				</li>
 			</ul>
 
 			<!-- Overlay για blur effect -->
@@ -64,28 +74,28 @@
 ============================================ -->
 
 		<section class="contact-intro">
-		<h2>Who am I?</h2>
-		<img src="../images/me.webp" width="360" height="360" alt="Paris Profile Photo" class="profile-photo">
-		<p>Ονομάζομαι Πάρις-Ραφαήλ Ταταρίδης, φοιτητής/προγραμματιστής με πάθος για την εξερεύνηση του διαστήματος, την επιστήμη και την ανάπτυξη λογισμικού. Το συγκεκριμένο project αποτελεί μέρος της διπλωματικής μου εργασίας και στόχος του είναι να παρουσιάσει, με διαδραστικό και ενημερωτικό τρόπο, τις έννοιες γύρω από τις μαύρες τρύπες.
+		<h2 data-i18n="contact.who">Ποιος είμαι;</h2>
+		<img src="../images/me.webp" width="360" height="360" alt="Φωτογραφία προφίλ του Πάρη" data-i18n-attr="alt:contact.photo" class="profile-photo">
+		<p data-i18n-html="contact.intro">Ονομάζομαι Πάρις-Ραφαήλ Ταταρίδης, φοιτητής/προγραμματιστής με πάθος για την εξερεύνηση του διαστήματος, την επιστήμη και την ανάπτυξη λογισμικού. Το συγκεκριμένο project αποτελεί μέρος της διπλωματικής μου εργασίας και στόχος του είναι να παρουσιάσει, με διαδραστικό και ενημερωτικό τρόπο, τις έννοιες γύρω από τις μαύρες τρύπες.
 		<br>
 		Αν έχεις ερωτήσεις, παρατηρήσεις ή απλώς θες να συζητήσουμε για τον κόσμο των μαύρων τρυπών και της τεχνολογίας, μπορείς να επικοινωνήσεις μαζί μου μέσω της παρακάτω φόρμας ή στο LinkedIn.</p>
 
 		</section>
 
 			<form id="contactForm" class="contact-form" novalidate>
-				<label for="name">Όνομα:</label>
+				<label for="name" data-i18n="contact.name">Όνομα:</label>
 				<input type="text" id="name" name="name" maxlength="100" required>
 
-				<label for="email">Email:</label>
+				<label for="email" data-i18n="contact.email">Email:</label>
 				<input type="email" id="email" name="email" maxlength="254" required>
 
-				<label for="message">Μήνυμα:</label>
+				<label for="message" data-i18n="contact.message">Μήνυμα:</label>
 				<textarea id="message" name="message" rows="5" minlength="10" maxlength="5000" required></textarea>
 
 				<!-- Honeypot κατά του spam: κρυφό πεδίο που τα bots τσεκάρουν -->
 				<input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
-				<button type="submit">Αποστολή</button>
+				<button type="submit" data-i18n="contact.send">Αποστολή</button>
 			</form>
 			<div id="form-status" role="status" aria-live="polite" style="margin-top: 1rem;"></div>
 				
