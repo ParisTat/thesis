@@ -405,6 +405,7 @@ document.addEventListener("keydown", (e) => {
         closeOptionModal()
     } else if (e.key === "Tab") {
         const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])')
+        if (focusable.length === 0) return
         const first = focusable[0]
         const last = focusable[focusable.length - 1]
         if (!modal.contains(document.activeElement)) {
