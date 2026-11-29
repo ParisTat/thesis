@@ -11,16 +11,17 @@ site and the text must stay consistent. Live at `https://paristat.github.io/thes
 
 ## Stack
 
-Plain HTML, CSS and JavaScript. No build step, no framework. `package.json` only pulls in `swup` (page transitions);
-`node_modules/` is committed, so don't run `npm install` casually or commit changes there.
+Plain HTML, CSS and JavaScript. No build step, no framework, no `package.json` or `node_modules/`.
+Images are WebP (backgrounds up to 1920 px wide, gallery thumbnails 480 px); the hero background is a muted looping
+video (`black-hole-ani.mp4`/`.webm`, still poster `black-hole-ani-poster.webp`) played by `helpers/hero_video.js`.
 
 ## Structure
 
 ```
 index.html         # home page (hero, sliders)
 pages/             # About, Contact, Quiz, Theory, Thesis (one HTML file each)
-helpers/           # one small script per behaviour: burger menu, sliders, lightbox, quiz, contact form, back-to-top
-images/            # all images and icons
+helpers/           # one small script per behaviour: burger menu, hero video, sliders, lightbox, quiz, contact form, back-to-top
+images/            # WebP images, hero video, icons; gallery thumbnails are `galleryN-thumb.webp`, full size `galleryN.webp`
 style.css          # the single stylesheet
 ΔΙΠΛΩΜΑΤΙΚΗ ….pdf  # the thesis text
 ```
