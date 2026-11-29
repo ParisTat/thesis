@@ -432,6 +432,14 @@ span label:hover{
     margin: 0;
 }
 
+@media (prefers-reduced-motion: reduce){
+    span label,
+    span label:hover{
+        transition: none;
+        transform: none;
+    }
+}
+
 /* Τα radio buttons κρύβονται μόνο οπτικά, ώστε να παραμένουν προσβάσιμα με πληκτρολόγιο και screen reader */
 input[type="radio"] {
     position: absolute;
@@ -449,7 +457,7 @@ input[type="radio"] {
 input[type="radio"]:focus-visible + label {
     outline: 3px solid #00b3ff;
     outline-offset: 2px;
-    border-radius: 25px;
+    border-radius: 18px;
 }
 
 
