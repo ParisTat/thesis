@@ -31,6 +31,19 @@
 	padding: 0 8%;
 }
 
+/* Το κουμπί "Explore the Darkness" είναι σύνδεσμος με την όψη κουμπιού */
+.explore-button {
+    background: #393939;
+    padding: 15px 35px;
+    color: #fff;
+    margin-top: 25px;
+    font-size: 13.3333px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 /* Στυλ του Τ΄ίτλου της homepage και του κουμπιού */
 .explore-form {
     display: flex;
@@ -1349,4 +1362,12 @@ p {
   #myPDF{
     width: 85%;
     height: 975px;
+    border: 0;
   }
+
+/* Σε στενές οθόνες το PDF δεν ενσωματώνεται (δεν φορτώνεται καν): μένει το κουμπί λήψης */
+@media (max-width: 768px) {
+  #myPDF {
+    display: none;
+  }
+}

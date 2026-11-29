@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<head>
             <!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <!-- Τίτλος της ιστοσελίδας -->
-            <title>Quiz </title>
+            <title>Quiz | Μαύρες Τρύπες</title>
             <!-- Εικονίδιο της ιστοσελίδας -->
 		    <link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
             <!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
@@ -14,7 +13,7 @@
             <script src="../helpers/quiz.js"></script>
             <!-- Σύνδεση με το JavaScript αρχείο του Burger Menu -->
             <script src="../helpers/burger.js"></script>
-        </head>
+	</head>
 
 <body onload="NextQuestion(0)">
     <main>
@@ -56,7 +55,7 @@
 ============================================ -->
 
 	    <div class="container2" id="transitionIn">
-            <h2>HTML Quiz</h2>
+            <h2>Quiz: Μαύρες Τρύπες</h2>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Modal Τελικού Σκορ
@@ -71,7 +70,7 @@
 
                 <!-- Λεπτομέρειες για τη διεξαγωγή του Quiz -->
                 <div class="grade-details">
-                    <p>Προσπάθειες : 10</p>
+                    <p>Προσπάθειες : <span class="questions-total"></span></p>
                     <p>Λάθος Απαντήσεις : <span id="wrong-answers"></span></p>
                     <p>Σωστές Απαντήσεις : <span id="right-answers"></span></p>
                     <p>Βαθμός : <span id="grade-percentage"></span>%</p>
@@ -92,8 +91,8 @@
 
             <!-- Ενότητα Λεπτομερειών Quiz -->
             <div class="game-details-container">
-                <h1>Σωστά : <span id="player-score"></span> / 10</h1>
-                <h1> Ερώτηση : <span id="question-number"></span> / 10</h1>
+                <h1>Σωστά : <span id="player-score"></span> / <span class="questions-total"></span></h1>
+                <h1> Ερώτηση : <span id="question-number"></span> / <span class="questions-total"></span></h1>
             </div>
 
             <!-- Ενότητα Ερώτησης -->
@@ -148,7 +147,7 @@
 
             <!-- Κουμπί για την επόμενη ερώτηση -->
             <div class="next-button-container">
-                <button onclick="handleNextQuestion()">Επόμενη ερώτηση</button>
+                <button id="next-button" onclick="handleNextQuestion()">Επόμενη ερώτηση</button>
             </div>
 
 

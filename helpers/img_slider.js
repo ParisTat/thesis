@@ -1,11 +1,15 @@
 // Περιμένουμε να φορτωθεί πλήρως το DOM
 document.addEventListener('DOMContentLoaded', () => {
+    // Επιλέγουμε το slider, ώστε να μην πιάσουμε κουμπιά άλλων στοιχείων (π.χ. του lightbox)
+    const slider = document.querySelector('.image-slider');
+    if (!slider) return; // Η σελίδα δεν έχει slider
+
     // Επιλέγουμε όλες τις εικόνες μέσα στο slider
-    const images = document.querySelectorAll('.slider-images img');
+    const images = slider.querySelectorAll('.slider-images img');
     // Επιλέγουμε το κουμπί "επόμενο"
-    const nextBtn = document.querySelector('.next');
+    const nextBtn = slider.querySelector('.next');
     // Επιλέγουμε το κουμπί "προηγούμενο"
-    const prevBtn = document.querySelector('.prev');
+    const prevBtn = slider.querySelector('.prev');
 
     let current = 0; // Ο δείκτης της τρέχουσας εικόνας
 
@@ -50,16 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
-     * Κρύβει ή εμφανίζει τα κουμπιά ανάλογα με τη θέση
+     * Κρύβει ή εμφανίζει τα κουμπιά ανάλογα με τη θέση (λειτουργεί για οσεσδήποτε εικόνες)
      */
     function updateButtons() {
-        if (current === 0) {
-            prevBtn.style.display = 'none';
-            nextBtn.style.display = 'block';
-        } else {
-            prevBtn.style.display = 'block';
-            nextBtn.style.display = 'none';
-        }
+        prevBtn.style.display = current > 0 ? 'block' : 'none';
+        nextBtn.style.display = current < images.length - 1 ? 'block' : 'none';
     }
 
     // Event listener για το κουμπί "επόμενο"

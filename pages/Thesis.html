@@ -4,7 +4,7 @@
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title>Thesis Page </title>
+		<title>Διπλωματική | Μαύρες Τρύπες</title>
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
 		<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
@@ -56,11 +56,16 @@
 
 		<h4>Διπλωματική εργασία</h4>
 
-				<br>
-		
-		<!-- Χρήση του επίσημου viewer του PDF.js -->
+		<!-- Κουμπί που φαίνεται πάντα: τα κινητά δεν δείχνουν το PDF μέσα στη σελίδα -->
+		<div class="outro-buttons">
+			<a class="outro-button" href="../%CE%94%CE%99%CE%A0%CE%9B%CE%A9%CE%9C%CE%91%CE%A4%CE%99%CE%9A%CE%97%20%CE%A4%CE%91%CE%A4%CE%91%CE%A1%CE%99%CE%94%CE%97%CE%A3%20%CE%A0%CE%91%CE%A1%CE%99%CE%A3-%CE%A1%CE%91%CE%A6%CE%91%CE%97%CE%9B.pdf" target="_blank" rel="noopener">Άνοιγμα / λήψη του PDF (16 MB)</a>
+		</div>
+
+		<br>
+
+		<!-- Ενσωματωμένη προβολή του PDF από το ενσωματωμένο πρόγραμμα προβολής του browser, μόνο σε φαρδιές οθόνες (βλ. style.css) -->
 		<iframe
-			src="../ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf" id="myPDF" frameborder="0">
+			src="../ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf" id="myPDF" loading="lazy" title="Διπλωματική εργασία (PDF)">
 		</iframe>
 
 	</div>

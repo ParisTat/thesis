@@ -4,14 +4,13 @@
 	<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<!-- Τίτλος της ιστοσελίδας -->
-	<title>Black Holes </title>
+	<title>Μαύρες Τρύπες</title>
 	<!-- Εικονίδιο της ιστοσελίδας -->	
 	<link rel="icon" type="image/x-icon" href="images/black-hole-color.ico">
 	<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
 	<link rel="stylesheet" type="text/css" href="style.css">
 	<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
 	<script defer src="helpers/burger.js"></script>
-	<script defer src="helpers/homepage_slider.js"></script>
 	<script defer src="helpers/home_slider.js"></script>
 </head>
 
@@ -58,14 +57,10 @@
 		<!-- Τίτλος της ενότητας -->	
 		<h1 align="center">Into the Black Holes</h1>
 
-		<!-- Φόρμα για παραπομπή στο YouTube -->	
-		<form action="https://youtu.be/hu6hIhW00Fk?feature=shared" target="_blank" class="explore-form">
-
-			<button >
-				Explore the Darkness
-			</button>
-
-		</form>
+		<!-- Σύνδεσμος προς το YouTube, με εμφάνιση κουμπιού -->
+		<div class="explore-form">
+			<a href="https://youtu.be/hu6hIhW00Fk?feature=shared" target="_blank" rel="noopener" class="explore-button">Explore the Darkness</a>
+		</div>
 
 	</div>
 	<div>
@@ -134,8 +129,8 @@
   				<span class="dot" data-index="0"></span>
   				<span class="dot" data-index="1"></span>
   				<span class="dot" data-index="2"></span>
+				<span class="dot" data-index="3"></span>
 				<span class="dot" data-index="4"></span>
-				<span class="dot" data-index="5"></span>
 			</div>
 
 	</div>
