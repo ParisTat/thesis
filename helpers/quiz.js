@@ -87,7 +87,7 @@ const questions = [
         en: {
             question: "Why does the fusion of iron mark the end of the life of a very massive star?",
             optionA: "Because iron is radioactive and breaks up the core of the star",
-            optionB: "Because it releases no energy, so the core loses the pressure that supported it against gravity",
+            optionB: "Because fusing iron releases no energy, so the core loses the pressure that supported it against gravity",
             optionC: "Because iron absorbs all the hydrogen left in the star",
             optionD: "Because iron increases the star's gravity without changing the pressure"
         }
