@@ -12,6 +12,7 @@
 		<link rel="stylesheet" type="text/css" href="../style.css">
 		<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
 		<script defer src="../helpers/burger.js"></script>
+	<script defer src="../helpers/hero_video.js"></script>
 		<script defer src="../helpers/contact_form.js"></script>
 	</head>
 
@@ -19,13 +20,18 @@
 
 	<div class="hero">
 
+<video class="hero-bg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="../images/black-hole-ani-poster.webp" width="640" height="640">
+	<source src="../images/black-hole-ani.webm" type="video/webm">
+	<source src="../images/black-hole-ani.mp4" type="video/mp4">
+</video>
+
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Hero Navigation Menu
 ============================================ -->
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
 			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">
@@ -59,7 +65,7 @@
 
 		<section class="contact-intro">
 		<h2>Who am I?</h2>
-		<img src="../images/me.jpg" alt="Paris Profile Photo" class="profile-photo">
+		<img src="../images/me.webp" width="360" height="360" alt="Paris Profile Photo" class="profile-photo">
 		<p>Ονομάζομαι Πάρις-Ραφαήλ Ταταρίδης, φοιτητής/προγραμματιστής με πάθος για την εξερεύνηση του διαστήματος, την επιστήμη και την ανάπτυξη λογισμικού. Το συγκεκριμένο project αποτελεί μέρος της διπλωματικής μου εργασίας και στόχος του είναι να παρουσιάσει, με διαδραστικό και ενημερωτικό τρόπο, τις έννοιες γύρω από τις μαύρες τρύπες.
 		<br>
 		Αν έχεις ερωτήσεις, παρατηρήσεις ή απλώς θες να συζητήσουμε για τον κόσμο των μαύρων τρυπών και της τεχνολογίας, μπορείς να επικοινωνήσεις μαζί μου μέσω της παρακάτω φόρμας ή στο LinkedIn.</p>

@@ -24,7 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function showImage(index) {
         const img = galleryImages[index];
-        lightboxImg.src = img.src;
+        // Το πλέγμα δείχνει μικρογραφία· το lightbox φορτώνει την πλήρη εικόνα (data-full)
+        lightboxImg.src = img.dataset.full || img.src;
         lightboxImg.alt = img.alt;
         lightboxCaption.textContent = img.alt;
         currentIndex = index;

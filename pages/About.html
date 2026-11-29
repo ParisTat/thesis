@@ -13,12 +13,18 @@
 		<link rel="stylesheet" type="text/css" href="../style.css">
 		<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
 		<script defer src="../helpers/burger.js"></script>
+	<script defer src="../helpers/hero_video.js"></script>
 	</head>
 
 
 <body>
 
 	<div class="hero">
+
+<video class="hero-bg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="../images/black-hole-ani-poster.webp" width="640" height="640">
+	<source src="../images/black-hole-ani.webm" type="video/webm">
+	<source src="../images/black-hole-ani.mp4" type="video/mp4">
+</video>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Hero Navigation Menu
@@ -27,7 +33,7 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/ΣΗΜΑ-ΕΜΠ-No BG.png" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
 			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">

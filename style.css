@@ -2,14 +2,6 @@
    Γενικά Στυλ και Πλοήγηση (Hero, Nav, Βασικά στοιχεία)
    Χρησιμοποιούνται σχεδόν σε όλες τις σελίδες
 ---------------------------------------------------*/
-.myh1 {
-	font-style:italic;	
-	text-align:center;
-	color: white;
-	font-size:x-large;
-	background-color:black;
-}
-
 /* Επαναφορά στυλ για όλα τα στοιχεία */
 *{
 	margin: 0;
@@ -24,12 +16,31 @@
 	min-height: 100vh;
 	width: 100%;
 	background-color: #000;
-	background-image: url(./images/black-hole-ani.gif);
-	background-position: center;
-	background-repeat:no-repeat;
-	background-size: 70%;
+	position: relative;
+	isolation: isolate;
 	color: #fff;
 	padding: 0 8%;
+}
+
+/* Κινούμενο φόντο (βίντεο, διακοσμητικό): 70% του πλάτους, κεντραρισμένο, πίσω από το περιεχόμενο */
+.hero-bg {
+	position: absolute;
+	z-index: -1;
+	top: 50%;
+	left: 15%;
+	width: 70%;
+	aspect-ratio: 1;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+/* Στην αρχική σελίδα: 640px, στο κέντρο πάνω */
+.home-hero .hero-bg {
+	top: 0;
+	left: 50%;
+	width: 640px;
+	max-width: 100%;
+	transform: translateX(-50%);
 }
 
 /* Το κουμπί "Explore the Darkness" είναι σύνδεσμος με την όψη κουμπιού */
@@ -55,8 +66,6 @@
 
 /* --- Εφαρμόζεται μόνο στην αρχική σελίδα --- */
 .home-hero {
-  background: url('images/black-hole-ani.gif') no-repeat center top;
-  
   background-color: black;
   min-height: 100vh;
   display: flex;
@@ -263,35 +272,6 @@ nav.active .hamburger::after {
 	font-weight: 500;
 	letter-spacing: 1px;
 	cursor: pointer;
-}
-
-/* Στυλ δείκτη */
-.indicator span{
-	display: inline-block;
-	background: #3a3a3a;
-	height: 15px;
-	width: 15px;
-	border-radius: 50%;
-	margin-right: 10px;
-
-}
-
-.indicator{
-	margin-top: 15%;
-	bottom: 100px;
-}
-
-.indicator span.active{
-	background: #bfbfbf;
-}
-
-/* Στυλ του Call to Action */
-.cta{
-	position: absolute;
-	width: 25%;
-	min-width: 250px;
-	right: 8%;
-	bottom: 100px;
 }
 
 /* Στυλ του κυρίως Σώματος της σελίδας */
@@ -1401,13 +1381,6 @@ img[role="button"]:focus-visible {
     to {opacity: 1;}
   }
 
-  .thesis{
-    background-color: #000;
-  }
-
-  .thesis p{
-    color: #fff;
-  }
   #myPDF{
     width: 85%;
     height: 975px;
