@@ -100,7 +100,7 @@
     <div class="blackhole-page">
 
         <!-- === Section 1: Τι είναι οι Μαύρες Τρύπες === -->
-        <section id="intro" class="content-section" style="background-image: url('../images/spining-gases.webp');">
+        <section id="intro" class="content-section" style="--section-bg: url('../images/spining-gases.webp');">
           <div class="text-block">
               <h2 data-i18n="theory.intro.title">Τι είναι οι Μαύρες Τρύπες;</h2>
               <p data-i18n="theory.intro.p1">
@@ -119,7 +119,7 @@
 
         
         <!-- === Section 2: Πώς Δημιουργούνται === -->
-        <section id="formation" class="content-section" style="background-image: url('../images/starry-night.webp');">
+        <section id="formation" class="content-section" style="--section-bg: url('../images/starry-night.webp');">
           <div class="text-block">
               <h2 data-i18n="theory.formation.title">Πώς Δημιουργούνται οι Μαύρες Τρύπες;</h2>
               
@@ -141,12 +141,12 @@
                   τα εξωτερικά στρώματα εκτινάσσονται στο διάστημα, ενώ ο πυρήνας γίνεται αστέρας νετρονίων ή, αν έχει αρκετή μάζα, μαύρη τρύπα. 
                   Σε ορισμένες περιπτώσεις η μαύρη τρύπα πιθανότατα σχηματίζεται σχεδόν χωρίς έκρηξη («αποτυχημένη σουπερνόβα»).
               </p>
-              <div class="sources" style="font-size:0.9rem;margin-top:1rem">
+              <div class="sources">
                   <h4 data-i18n="theory.sources">Πηγές</h4>
                   <ul>
-                      <li><a href="https://science.nasa.gov/universe/black-holes/types/" target="_blank" rel="noopener" style="color:#7dd3fc">NASA: Types of Black Holes</a></li>
-                      <li><a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener" style="color:#7dd3fc" data-i18n="theory.src.stars">NASA: Stars (σύντηξη μέχρι τον σίδηρο, κατάρρευση του πυρήνα)</a></li>
-                      <li><a href="https://arxiv.org/abs/1609.01283" target="_blank" rel="noopener" style="color:#7dd3fc" data-i18n="theory.src.adams">Adams et al. 2017, MNRAS: υποψήφια «αποτυχημένη σουπερνόβα»</a></li>
+                      <li><a href="https://science.nasa.gov/universe/black-holes/types/" target="_blank" rel="noopener">NASA: Types of Black Holes</a></li>
+                      <li><a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener" data-i18n="theory.src.stars">NASA: Stars (σύντηξη μέχρι τον σίδηρο, κατάρρευση του πυρήνα)</a></li>
+                      <li><a href="https://arxiv.org/abs/1609.01283" target="_blank" rel="noopener" data-i18n="theory.src.adams">Adams et al. 2017, MNRAS: υποψήφια «αποτυχημένη σουπερνόβα»</a></li>
                   </ul>
               </div>
               <!-- Image slider με buttons -->
@@ -164,7 +164,7 @@
         </section>
 
         <!-- === Section 3: Είδη Μαύρων Τρυπών === -->
-        <section id="types" class="content-section" style="background-image: url('../images/bg3.webp');">
+        <section id="types" class="content-section" style="--section-bg: url('../images/bg3.webp');">
           <div class="text-block">
               <h2 data-i18n="theory.types.title">Είδη Μαύρων Τρυπών</h2>
               
@@ -214,22 +214,24 @@
                   </div>
               </div>
 
-              <div class="sources" style="font-size:0.9rem;margin-top:1rem">
+              <div class="sources">
                   <h4 data-i18n="theory.sources">Πηγές</h4>
                   <ul>
-                      <li><a href="https://science.nasa.gov/universe/black-holes/types/" target="_blank" rel="noopener" style="color:#7dd3fc">NASA: Types of Black Holes</a></li>
-                      <li><a href="https://ligo.org/detections/gw190521/" target="_blank" rel="noopener" style="color:#7dd3fc" data-i18n="theory.src.gw190521">LIGO: GW190521 (συνιστώσες ~85 και ~66 ηλιακές μάζες)</a></li>
+                      <li><a href="https://science.nasa.gov/universe/black-holes/types/" target="_blank" rel="noopener">NASA: Types of Black Holes</a></li>
+                      <li><a href="https://ligo.org/detections/gw190521/" target="_blank" rel="noopener" data-i18n="theory.src.gw190521">LIGO: GW190521 (συνιστώσες ~85 και ~66 ηλιακές μάζες)</a></li>
                   </ul>
               </div>
           </div>          
         </section>
         
-        <div class="img-center">
+        <!-- Η εικόνα έχει αγγλικά κείμενα μέσα της (δεν αλλάζει)· η λεζάντα τα εξηγεί στα ελληνικά -->
+        <figure class="diagram-container mass-figure">
               <img src="../images/mass-comparison-of-black-holes.webp" width="1600" height="900" loading="lazy" alt="Σύγκριση της μάζας και του μεγέθους των διαφορετικών ειδών μαύρων τρυπών" data-i18n-attr="alt:theory.alt.masses">
-        </div>
+              <figcaption class="caption" data-i18n="theory.masses.caption">Παρατηρούμενα εύρη μάζας συμπαγών αντικειμένων, με τη μάζα σε ηλιακές μάζες (λογαριθμική κλίμακα). Από αριστερά προς τα δεξιά: λευκός νάνος, αστέρας νετρονίων, αστρική μαύρη τρύπα, ενδιάμεση μαύρη τρύπα (το ερωτηματικό δείχνει ότι αυτή η περιοχή μαζών έχει παρατηρηθεί ελάχιστα) και υπερμεγέθης μαύρη τρύπα. Τα κείμενα μέσα στην εικόνα είναι στα αγγλικά.</figcaption>
+        </figure>
 
         <!-- === Section 4: Δομή και Συστατικά === -->
-        <section id="structure" class="content-section" style="background-image: url('../images/bg5-layersL.webp');">
+        <section id="structure" class="content-section" style="--section-bg: url('../images/bg5-layersL.webp');">
           <div class="text-block">
               <h2 data-i18n="theory.structure.title">Δομή και Συστατικά μιας Μαύρης Τρύπας</h2>
 
@@ -299,13 +301,13 @@
               </div>
 
 
-              <div class="sources" style="font-size:0.9rem;margin-top:1rem">
+              <div class="sources">
                   <h4 data-i18n="theory.sources">Πηγές</h4>
                   <ul>
-                      <li><a href="https://www.eso.org/public/news/eso1907/" target="_blank" rel="noopener" style="color:#7dd3fc" data-i18n="theory.src.m87">ESO / EHT: πρώτη εικόνα της σκιάς μιας μαύρης τρύπας, M87* (2019)</a></li>
-                      <li><a href="https://www.eso.org/public/news/eso2208-eht-mw/" target="_blank" rel="noopener" style="color:#7dd3fc" data-i18n="theory.src.sgra">ESO / EHT: πρώτη εικόνα του Τοξότη A* (2022)</a></li>
-                      <li><a href="https://www.ligo.caltech.edu/page/what-are-gw" target="_blank" rel="noopener" style="color:#7dd3fc" data-i18n="theory.src.ligo">LIGO: What are gravitational waves (πρώτη ανίχνευση, 2015)</a></li>
-                      <li><a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noopener" style="color:#7dd3fc">NASA: Anatomy of a Black Hole</a></li>
+                      <li><a href="https://www.eso.org/public/news/eso1907/" target="_blank" rel="noopener" data-i18n="theory.src.m87">ESO / EHT: πρώτη εικόνα της σκιάς μιας μαύρης τρύπας, M87* (2019)</a></li>
+                      <li><a href="https://www.eso.org/public/news/eso2208-eht-mw/" target="_blank" rel="noopener" data-i18n="theory.src.sgra">ESO / EHT: πρώτη εικόνα του Τοξότη A* (2022)</a></li>
+                      <li><a href="https://www.ligo.caltech.edu/page/what-are-gw" target="_blank" rel="noopener" data-i18n="theory.src.ligo">LIGO: What are gravitational waves (πρώτη ανίχνευση, 2015)</a></li>
+                      <li><a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noopener">NASA: Anatomy of a Black Hole</a></li>
                   </ul>
               </div>
           </div>
@@ -320,7 +322,7 @@
         </div>
 
         <!-- === Section 5: Η Επιστήμη === -->
-        <section id="science" class="content-section" style="background-image: url('../images/bg6-rel.webp');">
+        <section id="science" class="content-section" style="--section-bg: url('../images/bg6-rel.webp');">
           <div class="text-block">
               <h2 data-i18n="theory.science.title">Η Επιστήμη Πίσω από τις Μαύρες Τρύπες</h2>
 
@@ -348,10 +350,10 @@
                   είναι το αποτέλεσμα της καμπύλωσης του ίδιου του χωροχρόνου.
               </p>
 
-              <div class="sources" style="font-size:0.9rem;margin-top:1rem">
+              <div class="sources">
                   <h4 data-i18n="theory.sources">Πηγές</h4>
                   <ul>
-                      <li><a href="https://www.einstein-online.info/en/?p=4213" target="_blank" rel="noopener" style="color:#7dd3fc" data-i18n="theory.src.einstein">Einstein-Online (Max Planck): Schwarzschild radius (για τη μάζα της Γης, 9 mm)</a></li>
+                      <li><a href="https://www.einstein-online.info/en/?p=4213" target="_blank" rel="noopener" data-i18n="theory.src.einstein">Einstein-Online (Max Planck): Schwarzschild radius (για τη μάζα της Γης, 9 mm)</a></li>
                   </ul>
               </div>
 
@@ -366,7 +368,7 @@
         </section>
 
         <!-- === Section 6: Φαινόμενα === -->
-        <section id="phenomena" class="content-section" style="background-image: url('../images/bg7-penrose.webp');">
+        <section id="phenomena" class="content-section" style="--section-bg: url('../images/bg7-penrose.webp');">
           <div class="text-block">
                   <h2 data-i18n="theory.phen.title">Φαινόμενα και Επιδράσεις των Μαύρων Τρυπών</h2>
 
@@ -476,7 +478,7 @@
     </div>
 
 <!-- Κουμπί επιστροφής στην αρχή της σελίδας-->    
-    <button type="button" id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή" data-i18n-attr="title:ui.top;aria-label:ui.top">↑</button>
+    <button type="button" id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή" data-i18n-attr="title:ui.top;aria-label:ui.top"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Footer

@@ -8,12 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Όταν γίνεται scroll στη σελίδα
     window.addEventListener("scroll", () => {
         // Αν έχει κατέβει πάνω από 200 pixels, εμφανίζουμε το κουμπί
-        if (window.scrollY > 200) {
-            backToTopBtn.style.display = "block";
-        } else {
-            // Αλλιώς το κρύβουμε
-            backToTopBtn.style.display = "none";
-        }
+        // (η κλάση is-visible ορίζει την εμφάνιση στο CSS, ώστε το βέλος να μένει κεντραρισμένο)
+        backToTopBtn.classList.toggle("is-visible", window.scrollY > 200);
     });
 
     // Όταν πατηθεί το κουμπί
