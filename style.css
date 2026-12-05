@@ -1668,7 +1668,22 @@ p {
   background: var(--c-panel);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--glow-box);   /* χωρίς πλαϊνή γραμμή: το ίδιο glow με τις κάρτες */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Χωρίς πλαϊνή γραμμή: το ίδιο glow με τις κάρτες, μόνο στο hover */
+.info-note:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glow-box);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-note {
+    transition: none;
+  }
+  .info-note:hover {
+    transform: none;
+  }
 }
 
 .info-note p {
