@@ -39,7 +39,7 @@ style.css    the single stylesheet
 Serve the repo root with any static server, bound to localhost:
 
 ```
-npx serve .
+npx serve -l tcp://127.0.0.1:3000
 # or
 python -m http.server --bind 127.0.0.1
 ```
