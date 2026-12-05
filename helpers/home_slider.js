@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /**
-   * Υπολογίζει ποιο section είναι πιο κοντά στην κορυφή του viewport
+   * Υπολογίζει ποιο section έχει το κέντρο του πιο κοντά στο κέντρο του viewport
    * για να τονίσουμε το αντίστοιχο dot
    */
   function getCurrentSectionIndex() {
@@ -26,7 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let minOffset = Infinity;
 
     sections.forEach((sec, i) => {
-      const offset = Math.abs(sec.getBoundingClientRect().top);
+      const rect = sec.getBoundingClientRect();
+      const offset = Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2);
       if (offset < minOffset) {
         minOffset = offset;
         index = i;
@@ -45,7 +46,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Προσθέτουμε click στα dots για smooth scroll προς το section
   dots.forEach((dot, i) => {
     dot.addEventListener("click", () => {
-      sections[i].scrollIntoView({ behavior: "smooth" });
+      // Η ενότητα έρχεται στο ΚΕΝΤΡΟ της οθόνης· χωρίς animation αν ο χρήστης το έχει ζητήσει
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      sections[i].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
     });
   });
 
