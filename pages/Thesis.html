@@ -16,6 +16,7 @@
 		<script defer src="../helpers/i18n.js"></script>
 		<script defer src="../helpers/burger.js"></script>
 		<script defer src="../helpers/hero_video.js"></script>
+		<script defer src="../helpers/thesis_pdf.js"></script>
 	</head>
 
 <body>
@@ -68,18 +69,28 @@
      ΕΝΟΤΗΤΑ: Προβολή Διπλωματικής Εργασίας (PDF)
 ============================================ -->
 
-		<div class="container2" id="transitionIn">
+		<div class="container2 thesis-page" id="transitionIn">
 
 		<h1 class="page-title" data-i18n="thesis.title">Διπλωματική εργασία</h1>
 
-		<!-- Κουμπί που φαίνεται πάντα: τα κινητά δεν δείχνουν το PDF μέσα στη σελίδα -->
+		<p class="page-lead" data-i18n="thesis.lead">Το πλήρες κείμενο της διπλωματικής εργασίας (ΣΕΜΦΕ, ΕΜΠ, 2025): η θεωρία των μαύρων τρυπών και ο σχεδιασμός και η υλοποίηση αυτής της ιστοσελίδας. Το κείμενο είναι στα ελληνικά.</p>
+
+		<!-- Ενημέρωση: το κείμενο της εργασίας αφορά την πρώτη έκδοση της σελίδας -->
+		<aside class="info-note" aria-labelledby="thesis-note-title">
+			<p id="thesis-note-title" class="info-note__title" data-i18n="thesis.note.title">Σχετικά με αυτή την έκδοση</p>
+			<p data-i18n="thesis.note.text">Η διπλωματική εργασία περιγράφει την πρώτη έκδοση αυτής της ιστοσελίδας (2025). Από τότε η σελίδα έχει εξελιχθεί σημαντικά: νέος σχεδιασμός, αγγλική έκδοση, νέο κουίζ και πολλές βελτιώσεις.</p>
+			<p><a href="https://github.com/ParisTat/thesis/tree/v1.0-thesis" target="_blank" rel="noopener" data-i18n="thesis.note.link">Δες την έκδοση που βαθμολογήθηκε</a></p>
+		</aside>
+
+		<!-- Εναλλακτική κάρτα: φαίνεται όπου το PDF δεν εμφανίζεται μέσα στη σελίδα (κινητά, tablet), βλ. helpers/thesis_pdf.js -->
+		<p class="pdf-fallback" data-i18n="thesis.fallback">Σε αυτή τη συσκευή το PDF δεν εμφανίζεται μέσα στη σελίδα. Πάτα το παρακάτω κουμπί για να το ανοίξεις σε νέα καρτέλα ή να το κατεβάσεις.</p>
+
+		<!-- Το κουμπί φαίνεται πάντα (άνοιγμα σε νέα καρτέλα ή λήψη) -->
 		<div class="outro-buttons">
 			<a class="btn btn--primary" href="../%CE%94%CE%99%CE%A0%CE%9B%CE%A9%CE%9C%CE%91%CE%A4%CE%99%CE%9A%CE%97%20%CE%A4%CE%91%CE%A4%CE%91%CE%A1%CE%99%CE%94%CE%97%CE%A3%20%CE%A0%CE%91%CE%A1%CE%99%CE%A3-%CE%A1%CE%91%CE%A6%CE%91%CE%97%CE%9B.pdf" target="_blank" rel="noopener" data-i18n="thesis.open">Άνοιγμα / λήψη του PDF (16 MB)</a>
 		</div>
 
-		<br>
-
-		<!-- Ενσωματωμένη προβολή του PDF από το ενσωματωμένο πρόγραμμα προβολής του browser, μόνο σε φαρδιές οθόνες (βλ. style.css) -->
+		<!-- Ενσωματωμένη προβολή του PDF από το πρόγραμμα προβολής του browser: εμφανίζεται μόνο όταν το script βάλει την κλάση pdf-inline στο html -->
 		<iframe
 			src="../ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf" id="myPDF" loading="lazy" title="Διπλωματική εργασία (PDF)" data-i18n-attr="title:thesis.frame">
 		</iframe>
