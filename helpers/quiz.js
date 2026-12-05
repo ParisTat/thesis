@@ -454,7 +454,7 @@ function checkForAnswer() {
     // Έλεγχος αν το επιλεγμένο radio button είναι το ίδιο με την απάντηση (δηλαδή αν ο χρήστης απάντησε σωστά)
     options.forEach((option) => {
         if (option.checked === true && option.value === currentQuestionAnswer) {
-            document.getElementById(correctOption).style.backgroundColor = "green"
+            document.getElementById(correctOption).classList.add("is-correct")
             playerScore++ // Προσθήκη στο σκορ του παίκτη
             indexNumber++ // Προσθήκη 1 στο index για να εμφανιστεί η επόμενη ερώτηση
             // Καθυστέρηση του αριθμού της ερώτησης μέχρι να φορτώσει η επόμενη ερώτηση
@@ -466,8 +466,8 @@ function checkForAnswer() {
     // Εαν η απάντηση είναι λανθασμένη:    
         else if (option.checked && option.value !== currentQuestionAnswer) {
             const wrongLabelId = option.labels[0].id
-            document.getElementById(wrongLabelId).style.backgroundColor = "red"
-            document.getElementById(correctOption).style.backgroundColor = "green"
+            document.getElementById(wrongLabelId).classList.add("is-wrong")
+            document.getElementById(correctOption).classList.add("is-correct")
             wrongAttempt++ // Προσθήκη 1 στον αριθμό των λανθασμένων προσπαθειών 
             indexNumber++
             // Καθυστέρηση του αριθμού της ερώτησης μέχρι να φορτώσει η επόμενη ερώτηση
@@ -516,11 +516,11 @@ function setAnswerLocked(locked) {
     document.getElementById("next-button").disabled = locked
 }
 
-// Επαναφορά των επιλογών του background στο null μετά την εμφάνιση των σωστών/λάθος χρωμάτων
+// Αφαίρεση των κλάσεων σωστό/λάθος (is-correct, is-wrong) μετά την εμφάνιση του αποτελέσματος
 function resetOptionBackground() {
     const options = document.getElementsByName("option");
     options.forEach((option) => {
-        document.getElementById(option.labels[0].id).style.backgroundColor = ""
+        document.getElementById(option.labels[0].id).classList.remove("is-correct", "is-wrong")
     })
 }
 
@@ -550,17 +550,17 @@ function handleEndGame() {
     if (playerScore <= 3) {
         remarkKey = "quiz.remark.bad"
         remark = "Κακή Βαθμολογία! Συνέχισε την προσπάθεια."
-        remarkColor = "red"
+        remarkColor = "#ff9a9a"
     }
     else if (playerScore >= 4 && playerScore < 7) {
         remarkKey = "quiz.remark.mid"
         remark = "Μέτρια Βαθμολογία. Μπορείς και καλύτερα."
-        remarkColor = "orange"
+        remarkColor = "#ffc46b"
     }
     else if (playerScore >= 7) {
         remarkKey = "quiz.remark.good"
         remark = "Συγχαρητήρια! Συνέχισε την καλή δουλειά!"
-        remarkColor = "green"
+        remarkColor = "#7ee787"
     }
     const playerGrade = (playerScore / QUESTIONS_PER_ROUND) * 100
 

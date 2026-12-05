@@ -69,6 +69,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("languagechange", renderStatus);
 
+    // Σήμανση πεδίων με σφάλμα: aria-invalid="true" (κόκκινο πλαίσιο από το CSS) και εστίαση στο πρώτο
+    const fields = Array.from(form.querySelectorAll("#name, #email, #message"));
+
+    function clearInvalid() {
+        fields.forEach(function (f) { f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); });
+    }
+
+    function markInvalid(invalidFields) {
+        clearInvalid();
+        invalidFields.forEach(function (f) {
+            f.setAttribute("aria-invalid", "true");
+            f.setAttribute("aria-describedby", "form-status");
+        });
+        if (invalidFields.length) invalidFields[0].focus();
+    }
+
+    // Όταν ο χρήστης διορθώνει ένα πεδίο, φεύγει η σήμανση σφάλματος από αυτό
+    fields.forEach(function (f) {
+        f.addEventListener("input", function () { f.removeAttribute("aria-invalid"); });
+    });
+
     // Όταν υποβληθεί η φόρμα
     form.addEventListener("submit", async function (e) {
         e.preventDefault(); // Ακυρώνουμε το default submit
@@ -79,20 +100,30 @@ document.addEventListener("DOMContentLoaded", function () {
         const email = document.getElementById("email").value.trim();
         const message = document.getElementById("message").value.trim();
 
+        clearInvalid();
+        const nameField = document.getElementById("name");
+        const emailField = document.getElementById("email");
+        const messageField = document.getElementById("message");
+
         // Έλεγχος αν όλα τα πεδία είναι συμπληρωμένα και το email έχει σωστή μορφή
         if (!name || !email || !message) {
+            markInvalid([[name, nameField], [email, emailField], [message, messageField]]
+                .filter(function (pair) { return !pair[0]; }).map(function (pair) { return pair[1]; }));
             showStatus("contact.err.empty", "Συμπλήρωσε όλα τα πεδία.", COLOR_ERROR);
             return;
         }
         if (name.length > NAME_MAX) {
+            markInvalid([nameField]);
             showStatus("contact.err.name", "Το όνομα δεν μπορεί να ξεπερνά τους {n} χαρακτήρες.", COLOR_ERROR, { n: NAME_MAX });
             return;
         }
         if (email.length > EMAIL_MAX || !EMAIL_PATTERN.test(email)) {
+            markInvalid([emailField]);
             showStatus("contact.err.email", "Γράψε μια έγκυρη διεύθυνση email (έως {n} χαρακτήρες).", COLOR_ERROR, { n: EMAIL_MAX });
             return;
         }
         if (message.length < MESSAGE_MIN || message.length > MESSAGE_MAX) {
+            markInvalid([messageField]);
             showStatus("contact.err.message", "Το μήνυμα πρέπει να έχει από {min} έως {max} χαρακτήρες.", COLOR_ERROR, { min: MESSAGE_MIN, max: MESSAGE_MAX });
             return;
         }

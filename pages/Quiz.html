@@ -18,7 +18,8 @@
             <!-- Σύνδεση με το JavaScript αρχείο του Burger Menu -->
             <script src="../helpers/burger.js"></script>
             <script defer src="../helpers/hero_video.js"></script>
-	</head>
+		<script defer src="../helpers/back_to_top.js"></script>
+</head>
 
 <body onload="NextQuestion(0)">
     <main>
@@ -71,7 +72,7 @@
 ============================================ -->
 
 	    <div class="container2" id="transitionIn">
-            <h1 class="page-title" data-i18n="quiz.title">Κουίζ: Μαύρες Τρύπες</h1>
+            <h1 class="page-title quiz-title" data-i18n="quiz.title">Κουίζ: Μαύρες Τρύπες</h1>
 
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Modal Τελικού Σκορ
@@ -158,8 +159,6 @@
 
 
             </div>
-            <br>
-            <br>
 
             <!-- Κουμπί για την επόμενη ερώτηση -->
             <div class="next-button-container">
@@ -177,6 +176,9 @@
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Footer
 ============================================ -->
+
+	<!-- Κουμπί επιστροφής στην αρχή (εμφανίζεται μετά από λίγο scroll) -->
+	<button type="button" id="backToTop" title="Επιστροφή στην αρχή" aria-label="Επιστροφή στην αρχή" data-i18n-attr="title:ui.top;aria-label:ui.top"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
     <footer class="site-footer">
 	    <p><span data-i18n="footer.credit">Δημιουργός: Π. Ρ. Ταταρίδης</span> &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>

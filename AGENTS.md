@@ -21,9 +21,10 @@ video (`black-hole-ani.mp4`/`.webm`, still poster `black-hole-ani-poster.webp`) 
 index.html         # home page (hero, sliders)
 pages/             # About, Contact, Quiz, Theory, Thesis (one HTML file each)
 helpers/           # one small script per behaviour: burger menu, hero video, sliders, lightbox, quiz, contact form, back-to-top,
+                   # thesis_pdf.js (embeds the PDF only where inline PDF works, else a fallback card),
                    # i18n.js (EL/EN switch) + i18n-en.js (English dictionary)
 images/            # WebP images, hero video, icons; gallery thumbnails are `galleryN-thumb.webp`, full size `galleryN.webp`
-style.css          # the single stylesheet; design tokens in :root (colours, gutter, container, radii), shared .page-title and .btn / .btn--primary / .btn--secondary
+style.css          # the single stylesheet; design tokens in :root (colours, gutter, container, radii, --panel-h for the equal-height home panels, --c-panel), shared .page-title and .btn / .btn--primary / .btn--secondary
 ΔΙΠΛΩΜΑΤΙΚΗ ….pdf  # the thesis text
 ```
 
