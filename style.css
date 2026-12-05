@@ -2,6 +2,43 @@
    Γενικά Στυλ και Πλοήγηση (Hero, Nav, Βασικά στοιχεία)
    Χρησιμοποιούνται σχεδόν σε όλες τις σελίδες
 ---------------------------------------------------*/
+/* -------------------------------------------------
+   Κοινές μεταβλητές (χρώματα, αποστάσεις, πλάτη, ακτίνες)
+   Όλες οι σελίδες χρησιμοποιούν αυτές τις τιμές· αλλάζουν εδώ και μόνο εδώ
+---------------------------------------------------*/
+:root{
+	--c-bg: #000;
+	--c-text: #fff;
+	--c-text-muted: #ccc;
+	--c-accent: #00b3ff;
+	--c-accent-hover: #4dccff;
+	--c-accent-dark: #008ac7;
+	--c-surface: rgba(0, 0, 0, 0.6);
+	--c-border: rgba(255, 255, 255, 0.2);
+	--c-footer-bg: #0a0a0a;
+
+	--gutter: clamp(16px, 5vw, 32px); /* ένα περιθώριο για όλες τις σελίδες */
+	--container: 1100px;              /* μέγιστο πλάτος περιεχομένου */
+	--prose: 70ch;                    /* μέγιστο πλάτος κειμένου (αναγνωσιμότητα) */
+
+	--space-page-top: 2rem;   /* κενό κάτω από το nav, πάνω από τον τίτλο */
+	--space-title: 1.5rem;    /* κενό κάτω από τον τίτλο σελίδας */
+	--space-section: 3rem;
+
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+
+	--fs-body: 1.05rem;       /* ένα μέγεθος και ένα line-height για το κείμενο */
+	--lh-body: 1.65;
+
+	--nav-h: 96px;
+	--logo-size: 72px;
+
+	--focus-ring: 3px solid var(--c-accent);
+	--shadow-img: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
 /* Επαναφορά στυλ για όλα τα στοιχεία */
 *{
 	margin: 0;
@@ -13,13 +50,16 @@
 
 /* Στυλ Εισαγωγής ~ Κύρια σελίδα */
 .hero{
-	min-height: 100vh;
 	width: 100%;
-	background-color: #000;
+	background-color: var(--c-bg);
 	position: relative;
 	isolation: isolate;
-	color: #fff;
-	padding: 0 8%;
+	z-index: 20;        /* πάνω από τα φόντα των ενοτήτων, ώστε το burger/menu να μη χάνεται κάτω τους */
+	overflow: clip;     /* το βίντεο φόντου δεν ξεπερνά το hero και δεν πέφτει πάνω στο footer */
+	color: var(--c-text);
+	/* πλάτος περιεχομένου: max var(--container), αλλιώς το κοινό περιθώριο */
+	padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+	padding-bottom: var(--space-section);
 }
 
 /* Κινούμενο φόντο (βίντεο, διακοσμητικό): 70% του πλάτους, κεντραρισμένο, πίσω από το περιεχόμενο */
@@ -44,18 +84,6 @@
 }
 
 /* Το κουμπί "Explore the Darkness" είναι σύνδεσμος με την όψη κουμπιού */
-.explore-button {
-    background: #393939;
-    padding: 15px 35px;
-    color: #fff;
-    margin-top: 25px;
-    font-size: 13.3333px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-decoration: none;
-    cursor: pointer;
-}
-
 /* Στυλ του Τ΄ίτλου της homepage και του κουμπιού */
 .explore-form {
     display: flex;
@@ -71,10 +99,21 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding-inline: 0;   /* τα slides πιάνουν όλο το πλάτος· το nav και ο τίτλος κρατούν το πλάτος περιεχομένου */
+  padding-bottom: 0;
+}
+
+.home-hero > nav,
+.home-hero > .container1 {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
 }
 
 .logo{
-    height: 150px;
+    height: var(--logo-size);
+    width: auto;
+    aspect-ratio: 1;
+    display: block;
 }
 
 /* Βασικό styling για το nav (οριζόντιο menu) */
@@ -82,7 +121,8 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 5%;
+    min-height: var(--nav-h);
+    margin-bottom: var(--space-page-top);
 }
 
 
@@ -93,23 +133,31 @@ nav ul {
     gap: 20px; /* Αντί για margin στα li */
     padding: 0;
     margin: 0;
+	align-items: center;
 }
 
 nav ul li a {
-    color: white !important; /* Εξασφαλίζει ότι το χρώμα θα είναι πάντα άσπρο */
-    text-decoration: none;
+    color: var(--c-text);
     font-weight: 500;
-    transition: color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    /* η υπογράμμιση υπάρχει πάντα (διαφανής), ώστε το ενεργό link να μην αλλάζει το πλάτος ή το ύψος */
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    text-decoration-color: transparent;
+    transition: color 0.2s, text-decoration-color 0.2s;
 }
 
 nav ul li a:hover {
-    color: #ccc !important;
+    color: var(--c-accent);
+    text-decoration-color: rgba(0, 179, 255, 0.5);
 }
 
-.active-page {
-    font-weight: bold;
-    text-decoration: underline;
-    color: white !important;
+nav ul li a.active-page {
+    text-decoration-color: var(--c-accent);
 }
 
 /* Overlay (κρύβεται σε desktop) */
@@ -131,16 +179,27 @@ nav ul li a:hover {
 .menu-toggle {
     display: none;
     position: fixed;
-    top: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    background: rgba(0, 0, 0, 0.7);
+    top: 16px;
+    right: max(16px, var(--gutter));
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     border-radius: 50%;
-    border: 2px solid white;
+    border: 2px solid #fff;
+    color: #fff;
+    cursor: pointer;
     z-index: 1000;
     align-items: center;
     justify-content: center;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.menu-toggle:hover {
+    border-color: var(--c-accent);
+    background: rgba(0, 179, 255, 0.25);
 }
 
 /* Τρεις γραμμές (burger) */
@@ -156,6 +215,8 @@ nav ul li a:hover {
 .hamburger::after {
     content: '';
     position: absolute;
+    left: 0;
+    top: 0;
     width: 25px;
     height: 2px;
     background: white;
@@ -199,7 +260,9 @@ nav.active .hamburger::after {
         width: 90%; /* Πλάτος 90% της οθόνης */
         max-width: 400px; /* Μέγιστο πλάτος για μεγάλες οθόνες */
         height: 100vh;
-        background: rgba(0, 0, 0, 0.95); /* Σκούρο overlay */
+        background: rgba(12, 18, 28, 0.97); /* σκούρο μπλε-γκρι: διακρίνεται από το μαύρο φόντο */
+        border-inline: 1px solid rgba(0, 179, 255, 0.45); /* ορατή άκρη του πλαισίου */
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
         backdrop-filter: blur(10px);
         flex-direction: column;
         justify-content: center;
@@ -227,6 +290,7 @@ nav.active .hamburger::after {
         color: white;
         width: 100%;
         text-align: center;
+        justify-content: center;
     }
 
     nav.active .overlay {
@@ -256,29 +320,139 @@ nav.active .hamburger::after {
     }
 }
 
-/* Στυλ τίτλου */
-.hero h1{
-	font-size: 75px;
-	margin-top: 12%;
+/* Κινητά σε οριζόντια θέση (μικρό ύψος): το menu κυλά και οι σύνδεσμοι μικραίνουν */
+@media (max-width: 768px) and (max-height: 500px) {
+    .nav-links {
+        justify-content: flex-start;
+        overflow-y: auto;
+        gap: 4px;
+        padding-top: 72px;
+    }
+
+    .nav-links li a {
+        font-size: 1.2rem;
+        padding: 8px 0;
+    }
 }
 
-.hero button{
-	background: #393939;
-	border: 0;
-	outline: none;
-	padding: 15px 35px;
-	color: #fff;
-	margin-top: 25px;
-	font-weight: 500;
-	letter-spacing: 1px;
-	cursor: pointer;
-}
+/* Στυλ τίτλου */
+/* (το μέγεθος των τίτλων ορίζεται στα .page-title και .home-title) */
 
 /* Στυλ του κυρίως Σώματος της σελίδας */
 body {
+	display: flex;            /* sticky footer: το περιεχόμενο γεμίζει το ύψος, το footer μένει κάτω */
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
 	overflow-x: hidden;
-  background-color: black;
-  }
+	background-color: var(--c-bg);
+	color: var(--c-text);
+	font-size: 1rem;
+	line-height: var(--lh-body);
+}
+
+body > * {
+	flex-shrink: 0;
+}
+
+body > .hero:not(.home-hero),
+body > main,
+body > .blackhole-page {
+	flex: 1 0 auto;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Ορατή εστίαση πληκτρολογίου παντού (και στα πεδία φόρμας) */
+:focus-visible {
+	outline: var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* Τίτλος σελίδας: ένα μέγεθος και ένα κάτω κενό σε όλες τις σελίδες */
+.page-title {
+	font-size: clamp(2rem, 1.2rem + 2.2vw, 2.5rem);
+	line-height: 1.2;
+	font-weight: 700;
+	text-align: center;
+	margin: 0 0 var(--space-title);
+	color: var(--c-text);
+}
+
+/* Τίτλος της αρχικής (hero): μεγαλύτερος, με όριο */
+.home-title {
+	font-size: clamp(2.5rem, 8vw, 4.5rem);
+	line-height: 1.1;
+	margin-top: 12%;
+}
+
+/* Κουμπιά: ένα σύστημα (.btn + .btn--primary ή .btn--secondary) */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0.6rem 1.4rem;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.02em;
+	text-align: center;
+	text-decoration: none;
+	color: var(--c-text);
+	background: transparent;
+	border: 2px solid transparent;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.btn:active {
+	transform: translateY(1px);
+}
+
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+.btn--primary {
+	background: var(--c-accent);
+	border-color: var(--c-accent);
+	color: #000;
+	box-shadow: 0 0 8px rgba(0, 179, 255, 0.4);
+}
+
+.btn--primary:not(:disabled):hover {
+	background: var(--c-accent-hover);
+	border-color: var(--c-accent-hover);
+	box-shadow: 0 0 20px rgba(0, 179, 255, 0.7);
+}
+
+.btn--secondary {
+	border-color: rgba(255, 255, 255, 0.7);
+	color: var(--c-text);
+}
+
+.btn--secondary:hover {
+	border-color: var(--c-accent);
+	color: var(--c-accent);
+	background: rgba(0, 179, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn {
+		transition: none;
+	}
+	.btn:active {
+		transform: none;
+	}
+}
   
 /* -------------------------------------------------
     Animation Containers για Transition εφέ
@@ -454,19 +628,6 @@ input[type="radio"]:checked + label {
     display: flex;
     justify-content: center;
 }
-.next-button-container button{
-    border-radius: 10px;
-    background: none;
-    color: rgb(25, 25, 25);
-    font-weight: 600;
-    border: 2px solid gray;
-    cursor: pointer;
-    outline: none;
-}
-.next-button-container button:hover{
-    background-color: rgb(143, 93, 93);
-}
-
 /* Στυλ του κύριου Παραθύρου του Quiz */
 .modal-container{
     display: none;
@@ -536,19 +697,6 @@ input[type="radio"]:checked + label {
     justify-content: center;
 }
 
-.modal-button-container button{
-    background-color: lightgrey;
-    outline: none;
-    border: 1px solid rgb(252, 242, 241);
-    color: black;
-    font-size: 1.1rem;
-    cursor: pointer;
-    border-radius: 20px;
-}
-.modal-button-container button:hover{
-    background-color: rgb(83, 82, 82);
-}
-
 @media(max-width : 700px){
    .game-quiz-container{
        width: 94%;
@@ -593,22 +741,12 @@ input[type="radio"]:checked + label {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 12px;
-  margin: 2rem auto;
+	margin: 0 auto 2rem;
   color: white;
-  text-align:justify;
+	text-align: left;
+	max-width: var(--prose);
 }
 
-
-.contact-intro h2 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-.contact-intro p {
-  font-size: 1.1rem;
-  line-height: 1.7;
-}
 
 .profile-photo {
   width: 180px;
@@ -642,38 +780,18 @@ input[type="radio"]:checked + label {
   resize: vertical;
 }
 
-.contact-form button {
-  background-color: #0d0d0d;
-  color: #fff;
-  padding: 0.8rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.contact-form button:hover {
-  background-color: #222;
-}
-
 /*-----------------------Μορφοποιήσεις του About------------------------*/
 .about-section {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 2rem;
+	margin: 0 auto;
+	padding: 0 0 2rem;
   text-align: center;
 }
 
 /* About Title */
-.about-section h1 {
-  margin-bottom: 3rem;
-  color: white;
-  font-size: 2.5rem;
-}
-
 /* Εισαγωγικό κείμενο */
 .about-section p {
-  margin-bottom: 2rem;
+  max-width: var(--prose);
+  margin: 0 auto 2rem;
   color: white;
 }
 
@@ -725,16 +843,10 @@ input[type="radio"]:checked + label {
 }
 
 /* Κείμενο και λίστες */
-.about-card p {
-  line-height: 1.6;
-  font-size: 1.05rem;
-}
-
 .about-card ul {
   list-style-type: disc;
   padding-left: 1.2rem;
   text-align: left;
-  line-height: 1.6;
 }
 
 .about-card ul li {
@@ -743,9 +855,10 @@ input[type="radio"]:checked + label {
 /*-----------------------Μορφοποιήσεις του Theory------------------------*/
 
 .blackhole-page {
-    max-width: 1200px;
+    width: 100%;
+    max-width: var(--container);
     margin: 0 auto;
-    padding: 2rem;
+    padding: 0 var(--gutter);
     color: white;
 }
 
@@ -755,8 +868,8 @@ h2 {
 }
 
 p {
-    line-height: 1.6;
-    font-size: 1.05rem;
+    line-height: var(--lh-body);
+    font-size: var(--fs-body);
 }
 
 /* ---------- Hero / TOC Section ---------- */
@@ -766,13 +879,7 @@ p {
     border-radius: 16px;
     padding: 3rem 2rem;
     text-align: center;
-    margin: 2rem auto;
-    max-width: 1000px;
-}
-
-.toc-section h1 {
-    margin-bottom: 1rem;
-    font-size: 2.8rem;
+	margin: 0 auto;
 }
 
 .toc-section p {
@@ -788,19 +895,7 @@ p {
 }
 
 .toc-list li {
-    background-color: rgba(255, 255, 255, 0.08);
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
-    transition: background-color 0.3s ease;
-}
-
-.toc-list li:hover {
-    background-color: rgba(0, 179, 255, 0.6);
-}
-.toc-list a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
+    list-style: none;
 }
 
 /* ---------- Sections Backgrounds ---------- */
@@ -821,22 +916,22 @@ p {
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 2rem;
-    max-width: 1000px;
+	max-width: var(--container);
     margin: 0 auto;
     z-index: 2;
+	width: 100%;
 }
 
 .text-block img {
     max-width: 100%;
-    border-radius: 12px;
     margin-top: 1rem;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
 }
 
 .text-block p {
-    text-align: justify;
+    text-align: left;
     text-indent: 1.5em;
-    line-height: 1.8;
+    max-width: var(--prose);
+    margin-inline: auto;
 }
 
 .text-block h2,
@@ -849,6 +944,15 @@ p {
 .text-block p.caption {
     text-align: center;
     text-indent: 0;
+}
+
+/* Ίδια όψη σε όλες τις εικόνες περιεχομένου (ίδια ακτίνα και σκιά) */
+.text-block img,
+.diagram-container img,
+.gallery-grid img,
+.lightbox img {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-img);
 }
 
 /* ---------- Images Section ---------- */
@@ -1043,8 +1147,6 @@ p {
 
 .diagram-container img {
     max-width: 100%;
-    border-radius: 12px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
 }
 
 .diagram-container .caption {
@@ -1069,13 +1171,11 @@ p {
 }
 
 .gallery-grid img {
-  width: 200px;  /* σταθερό μέγεθος */
-  height: 140px; /* μπορείς να το προσαρμόσεις */
+	width: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   transition: transform 0.3s ease;
+	aspect-ratio: 4 / 3;
 }
 
 .gallery-grid img:hover {
@@ -1085,11 +1185,6 @@ p {
 @media (max-width: 768px) {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .gallery-grid img {
-    width: 100%;    /* γεμίζει τη στήλη */
-    height: auto;
   }
 }
 
@@ -1125,7 +1220,7 @@ p {
     text-align: center;
     border-radius: 16px;
     margin: 3rem auto;
-    max-width: 1000px;
+	max-width: var(--container);
 }
 
 .outro-buttons {
@@ -1136,33 +1231,13 @@ p {
     flex-wrap: wrap;
 }
 
-.outro-button {
-    background-color: #00b3ff;
-    color: white;
-    padding: 0.8rem 1.6rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    box-shadow: 0 0 8px rgba(0, 179, 255, 0.5);
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.outro-button:hover {
-    background-color: #008ac7;
-    box-shadow: 0 0 20px rgba(0, 179, 255, 0.8);
-}
-
 /* ---------- Compatibility ---------- */
 @media (max-width: 600px) {
-    .toc-section h1 {
-        font-size: 2rem;
-    }
     .text-block {
         padding: 1.5rem;
     }
-    .outro-button {
+    .outro-buttons .btn {
         width: 100%;
-        text-align: center;
     }
 }
 
@@ -1227,12 +1302,14 @@ p {
 
 /*-----------------------Μορφοποιήσεις του Footer------------------------*/
 .site-footer {
- 
-  padding: 1.5rem 0;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem var(--gutter);
   text-align: center;
   font-size: 0.95rem;
   color: #aaa;
-  background-color: #0a0a0a;
+  background-color: var(--c-footer-bg);
   border-top: 1px solid #222;
 }
 
@@ -1306,40 +1383,7 @@ p {
   background-color: white;
 }
 
-/* Ορατή εστίαση πληκτρολογίου (το .hero button έχει outline: none) */
-.dot-nav button.dot:focus-visible,
-.lang-btn:focus-visible,
-.menu-toggle:focus-visible,
-.lightbox button:focus-visible,
-.image-slider button:focus-visible,
-#backToTop:focus-visible,
-.next-button-container button:focus-visible,
-.modal-button-container button:focus-visible {
-  outline: 3px solid #00b3ff;
-  outline-offset: 3px;
-}
 
-img[role="button"]:focus-visible {
-  outline: 3px solid #00b3ff;
-  outline-offset: 3px;
-}
-
-/* Τίτλοι σελίδας (h1) με το μέγεθος που είχαν πριν ως h2/h4 */
-.hero h1.page-title {
-  font-size: 2rem;
-  margin-top: 0;
-  text-align: center;
-}
-
-@media (max-width: 480px) {
-  .hero h1.page-title {
-    font-size: 1.5rem;
-  }
-}
-
-.hero h1.page-title-small {
-  font-size: 1rem;
-}
 
 /* Slide Content */
 .slide-content {
@@ -1359,17 +1403,6 @@ img[role="button"]:focus-visible {
   font-size: 1.2rem;
   margin-bottom: 1.5rem;
 }
-
-.slide-button {
-  background-color: #00b3ff;
-  color: black;
-  padding: 0.8rem 1.4rem;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-
 
 /* Κινούμενο Στοιχείο Fade */
 @keyframes fadeIn {
@@ -1395,11 +1428,10 @@ img[role="button"]:focus-visible {
   }
 }
 
-/* Σε στενές οθόνες η πλήρης στοίχιση αφήνει μεγάλα κενά: στοίχιση αριστερά (το lang="el" ενεργοποιεί το hyphens) */
+/* Σε στενές οθόνες: αυτόματη συλλαβοδιαίρεση (το lang="el" την ενεργοποιεί); το κείμενο είναι πάντα αριστερά */
 @media (max-width: 600px) {
   .text-block p,
   .contact-intro {
-    text-align: left;
     hyphens: auto;
   }
 }
@@ -1414,8 +1446,7 @@ img[role="button"]:focus-visible {
 .lang-switch {
     display: inline-flex;
     border: 1px solid #fff;
-    border-radius: 6px;
-    overflow: hidden;
+    border-radius: 6px;   /* χωρίς overflow:hidden, ώστε να μην κόβεται το δαχτυλίδι εστίασης */
 }
 
 .hero .lang-btn {
@@ -1423,10 +1454,26 @@ img[role="button"]:focus-visible {
     padding: 6px 12px;
     min-width: 44px;
     min-height: 36px;
+    border: 0;
     background: transparent;
     color: #fff;
+    font: inherit;
     font-size: 0.9rem;
     letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.hero .lang-btn:first-child {
+    border-radius: 5px 0 0 5px;
+}
+
+.hero .lang-btn:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+.hero .lang-btn:not([aria-pressed="true"]):hover {
+    background: rgba(0, 179, 255, 0.3);
 }
 
 .hero .lang-btn[aria-pressed="true"] {
@@ -1446,4 +1493,20 @@ img[role="button"]:focus-visible {
         min-width: 56px;
         font-size: 1.1rem;
     }
+}
+
+/* Μικρότερο nav και λογότυπο σε κινητά και σε οριζόντια θέση (μικρό ύψος) */
+@media (max-width: 768px) {
+  :root {
+    --logo-size: 56px;
+    --nav-h: 80px;
+  }
+}
+
+@media (max-height: 500px) {
+  :root {
+    --logo-size: 40px;
+    --nav-h: 60px;
+    --space-page-top: 1rem;
+  }
 }

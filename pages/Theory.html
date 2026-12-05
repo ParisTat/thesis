@@ -7,7 +7,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
 		<title data-i18n="meta.theory.title">Θεωρία | Μαύρες Τρύπες</title>
-		<meta name="description" content="Θεωρία των μαύρων τρυπών: δημιουργία, είδη, δομή, επιστημονικό υπόβαθρο και φαινόμενα, με εικόνες και gallery." data-i18n-attr="content:meta.theory.desc">
+		<meta name="description" content="Θεωρία των μαύρων τρυπών: δημιουργία, είδη, δομή, επιστημονικό υπόβαθρο και φαινόμενα, με εικόνες και συλλογή εικόνων." data-i18n-attr="content:meta.theory.desc">
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
 		<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
@@ -46,17 +46,17 @@
 
 			<ul class="nav-links">
 				<!-- Σύνδεσμος για την αρχική σελίδα -->
-				<li><a href="../index.html">Home</a></li>
+				<li><a href="../index.html" data-i18n="nav.home">Αρχική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "About" με μορφοποίηση -->
-				<li><a href="About.html">About</a></li>
+				<li><a href="About.html" data-i18n="nav.about">Σχετικά</a></li>
                 <!-- Σύνδεσμος για τη σελίδα "Theory" -->
-                 <li><a href="Theory.html" class="active-page">Theory</a></li>
+                 <li><a href="Theory.html" class="active-page" aria-current="page" data-i18n="nav.theory">Θεωρία</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Quiz" -->
-				<li><a href="Quiz.html">Quiz</a></li>				
+				<li><a href="Quiz.html" data-i18n="nav.quiz">Κουίζ</a></li>				
 				<!-- Σύνδεσμος για τη σελίδα "Thesis" -->
-				<li><a href="Thesis.html">Thesis</a></li>
+				<li><a href="Thesis.html" data-i18n="nav.thesis">Διπλωματική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
-				<li><a href="Contact.html">Contact</a></li>
+				<li><a href="Contact.html" data-i18n="nav.contact">Επικοινωνία</a></li>
 				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
 				<li class="lang-li">
 					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
@@ -77,15 +77,15 @@
     <!-- Πίνακας Περιεχομένων με Background από Homepage -->
         <section class="toc-section">
 
-            <h1>The Fascinating World of Black Holes</h1>
+            <h1 class="page-title" data-i18n="theory.title">Ο Συναρπαστικός Κόσμος των Μαύρων Τρυπών</h1>
               <p data-i18n="theory.toc.lead">Πλοηγήσου στη θεωρία των μαύρων τρυπών:</p>
                 <ul class="toc-list">
-                    <li><a href="#intro" data-i18n="theory.toc.intro">Τι είναι οι Μαύρες Τρύπες;</a></li>
-                    <li><a href="#formation" data-i18n="theory.toc.formation">Πώς Δημιουργούνται;</a></li>
-                    <li><a href="#types" data-i18n="theory.toc.types">Είδη Μαύρων Τρυπών</a></li>
-                    <li><a href="#structure" data-i18n="theory.toc.structure">Δομή και Συστατικά</a></li>
-                    <li><a href="#science" data-i18n="theory.toc.science">Η Επιστήμη Πίσω από Αυτές</a></li>
-                    <li><a href="#phenomena" data-i18n="theory.toc.phenomena">Φαινόμενα και Επιδράσεις</a></li>
+                    <li><a href="#intro" class="btn btn--secondary" data-i18n="theory.toc.intro">Τι είναι οι Μαύρες Τρύπες;</a></li>
+                    <li><a href="#formation" class="btn btn--secondary" data-i18n="theory.toc.formation">Πώς Δημιουργούνται;</a></li>
+                    <li><a href="#types" class="btn btn--secondary" data-i18n="theory.toc.types">Είδη Μαύρων Τρυπών</a></li>
+                    <li><a href="#structure" class="btn btn--secondary" data-i18n="theory.toc.structure">Δομή και Συστατικά</a></li>
+                    <li><a href="#science" class="btn btn--secondary" data-i18n="theory.toc.science">Η Επιστήμη Πίσω από Αυτές</a></li>
+                    <li><a href="#phenomena" class="btn btn--secondary" data-i18n="theory.toc.phenomena">Φαινόμενα και Επιδράσεις</a></li>
                 </ul>
 
         </section>
@@ -112,7 +112,7 @@
                   Αν οτιδήποτε περάσει αυτό το όριο, δεν μπορεί να επιστρέψει ποτέ πίσω.
               </p>
               <div class="img-center">
-              <img src="../images/singularity.gif" width="288" height="216" loading="lazy" alt="Απεικόνιση singularity και ορίζοντα γεγονότων" data-i18n-attr="alt:theory.alt.singularity">
+              <img src="../images/singularity.gif" width="288" height="216" loading="lazy" alt="Απεικόνιση της μοναδικότητας και του ορίζοντα γεγονότων" data-i18n-attr="alt:theory.alt.singularity">
               </div>
           </div>
         </section> 
@@ -154,8 +154,8 @@
                   <button type="button" class="prev" aria-label="Προηγούμενη εικόνα" data-i18n-attr="aria-label:ui.prev">&#10094;</button>
 
                   <div class="slider-images">
-                      <img src="../images/Supernova.webp" width="640" height="360" alt="Gif έκρηξης Supernova" data-i18n-attr="alt:theory.alt.supernova" class="active">
-                      <img src="../images/after-supernova.webp" width="1280" height="960" alt="After Supernova">
+                      <img src="../images/Supernova.webp" width="640" height="360" alt="Κινούμενη εικόνα έκρηξης σουπερνόβα" data-i18n-attr="alt:theory.alt.supernova" class="active">
+                      <img src="../images/after-supernova.webp" width="1280" height="960" alt="Μετά τη σουπερνόβα" data-i18n-attr="alt:theory.alt.aftersupernova">
                   </div>
 
                   <button type="button" class="next" aria-label="Επόμενη εικόνα" data-i18n-attr="aria-label:ui.next">&#10095;</button>
@@ -292,8 +292,8 @@
                       <p data-i18n-html="theory.structure.ergo.text">
                           Μια περιοχή έξω από τον ορίζοντα γεγονότων, 
                           όπου ο χωροχρόνος περιστρέφεται μαζί με τη μαύρη τρύπα. 
-                          Είναι δυνατή η εξαγωγή ενέργειας από την εργόσφαιρα μέσω του 
-                          <strong>Penrose Process</strong>.
+                          Είναι δυνατή η εξαγωγή ενέργειας από την εργόσφαιρα μέσω της 
+                          <strong>διαδικασίας Penrose</strong>.
                       </p>
                   </div>
               </div>
@@ -389,7 +389,7 @@
 
                   <!-- Card 2 -->
                   <div class="type-card">
-                      <h3>🧵 Spaghettification</h3>
+                      <h3 data-i18n="theory.phen.spaghetti.title">🧵 Σπαγγετοποίηση</h3>
                       <p data-i18n="theory.phen.spaghetti.text">
                           Όταν ένα αντικείμενο πλησιάζει μια μαύρη τρύπα, 
                           η τεράστια βαρυτική διαφορά μεταξύ του κοντινού και του μακρινού σημείου 
@@ -409,7 +409,7 @@
 
                   <!-- Card 4 -->
                   <div class="type-card">
-                      <h3>⚡ Penrose Process</h3>
+                      <h3 data-i18n="theory.phen.penrose.title">⚡ Διαδικασία Penrose</h3>
                       <p data-i18n="theory.phen.penrose.text">
                           Σε περιστρεφόμενες μαύρες τρύπες, η εργόσφαιρα επιτρέπει 
                           την εξαγωγή ενέργειας. 
@@ -442,22 +442,22 @@
                   μπορείς να επισκεφθείς την ενότητα της διπλωματικής μου εργασίας.
               </p>
               <div class="outro-buttons">
-                  <a href="Thesis.html" class="outro-button" data-i18n="theory.btn.thesis">Μελέτησε την Διπλωματική</a>
-                  <a href="Quiz.html" class="outro-button" data-i18n="theory.btn.quiz">Δοκίμασε τις Γνώσεις σου</a>
+                  <a href="Thesis.html" class="btn btn--primary" data-i18n="theory.btn.thesis">Μελέτησε την Διπλωματική</a>
+                  <a href="Quiz.html" class="btn btn--secondary" data-i18n="theory.btn.quiz">Δοκίμασε τις Γνώσεις σου</a>
               </div>
           </div>
         </section>
 
         <!--Gallery-->
         <section class="gallery-section">
-            <h2 data-i18n="theory.gallery.title">Gallery: Το Σύμπαν των Μαύρων Τρυπών</h2>
+            <h2 data-i18n="theory.gallery.title">Συλλογή εικόνων: Το Σύμπαν των Μαύρων Τρυπών</h2>
             <div class="gallery-grid">
                 <img src="../images/gallery1-thumb.webp" data-full="../images/gallery1.webp" width="480" height="480" loading="lazy" alt="Κατάρρευση Άστρου" data-i18n-attr="alt:theory.alt.collapse">
                 <img src="../images/gallery2-thumb.webp" data-full="../images/gallery2.webp" width="480" height="474" loading="lazy" alt="Βαρυτικός Φακός" data-i18n-attr="alt:theory.alt.lens">
-                <img src="../images/gallery3-thumb.webp" data-full="../images/gallery3.webp" width="480" height="480" loading="lazy" alt="Accretion Disk Animation">
-                <img src="../images/gallery4-thumb.webp" data-full="../images/gallery4.webp" width="480" height="480" loading="lazy" alt="Event Horizon Telescope Image">
-                <img src="../images/gallery5-thumb.webp" data-full="../images/gallery5.webp" width="480" height="270" loading="lazy" alt="Simulation Black Hole">
-                <img src="../images/gallery6-thumb.webp" data-full="../images/gallery6.webp" width="480" height="298" loading="lazy" alt="Galaxy Core Black Hole">
+                <img src="../images/gallery3-thumb.webp" data-full="../images/gallery3.webp" width="480" height="480" loading="lazy" alt="Κινούμενη εικόνα δίσκου συσσώρευσης" data-i18n-attr="alt:theory.alt.gallery3">
+                <img src="../images/gallery4-thumb.webp" data-full="../images/gallery4.webp" width="480" height="480" loading="lazy" alt="Εικόνα του Event Horizon Telescope" data-i18n-attr="alt:theory.alt.gallery4">
+                <img src="../images/gallery5-thumb.webp" data-full="../images/gallery5.webp" width="480" height="270" loading="lazy" alt="Προσομοίωση μαύρης τρύπας" data-i18n-attr="alt:theory.alt.gallery5">
+                <img src="../images/gallery6-thumb.webp" data-full="../images/gallery6.webp" width="480" height="298" loading="lazy" alt="Μαύρη τρύπα στον πυρήνα γαλαξία" data-i18n-attr="alt:theory.alt.gallery6">
             </div>
         </section>
 
@@ -483,7 +483,7 @@
 ============================================ -->
 
     <footer class="site-footer">
-			<p>Created by Tataridis P. R. &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
+			<p><span data-i18n="footer.credit">Δημιουργός: Π. Ρ. Ταταρίδης</span> &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
 		</footer>
 
 </body>

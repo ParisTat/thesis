@@ -43,17 +43,17 @@
 
 			<ul class="nav-links">
 				<!-- Σύνδεσμος για την αρχική σελίδα -->
-				<li><a href="index.html" class="active-page">Home</a></li>
+				<li><a href="index.html" class="active-page" aria-current="page" data-i18n="nav.home">Αρχική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "About" -->
-				<li><a href="pages/About.html">About</a></li>
+				<li><a href="pages/About.html" data-i18n="nav.about">Σχετικά</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Theory" -->
-                <li><a href="pages/Theory.html">Theory</a></li>
+                <li><a href="pages/Theory.html" data-i18n="nav.theory">Θεωρία</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Quiz" -->
-				<li><a href="pages/Quiz.html">Quiz</a></li>
+				<li><a href="pages/Quiz.html" data-i18n="nav.quiz">Κουίζ</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Thesis" -->
-				<li><a href="pages/Thesis.html">Thesis</a></li>
+				<li><a href="pages/Thesis.html" data-i18n="nav.thesis">Διπλωματική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
-				<li><a href="pages/Contact.html">Contact</a></li>
+				<li><a href="pages/Contact.html" data-i18n="nav.contact">Επικοινωνία</a></li>
 				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
 				<li class="lang-li">
 					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
@@ -72,11 +72,11 @@
 
 		<div class="container1" id="transitionIn">
 		<!-- Τίτλος της ενότητας -->	
-		<h1 class="home-title">Into the Black Holes</h1>
+		<h1 class="home-title" data-i18n="home.title">Ανακάλυψε τις Μελανές Οπές</h1>
 
 		<!-- Σύνδεσμος προς το YouTube, με εμφάνιση κουμπιού -->
 		<div class="explore-form">
-			<a href="https://youtu.be/hu6hIhW00Fk?feature=shared" target="_blank" rel="noopener" class="explore-button">Explore the Darkness</a>
+			<a href="https://youtu.be/hu6hIhW00Fk?feature=shared" target="_blank" rel="noopener" class="btn btn--primary" data-i18n="home.explore">Εξερεύνησε το Σκοτάδι</a>
 		</div>
 
 	</div>
@@ -96,7 +96,7 @@
     			<div class="slide-content">
      				<h2 data-i18n="home.about.title">ℹ️ Σχετικά με το Project</h2>
      				<p data-i18n="home.about.text">Μάθε για τον σκοπό, την τεχνολογία και τη δομή της ιστοσελίδας.</p>
-      				<a href="pages/About.html" class="slide-button" data-i18n="home.about.btn">Περισσότερα</a>
+      				<a href="pages/About.html" class="btn btn--primary" data-i18n="home.about.btn">Περισσότερα</a>
     			</div>
     		</div>
 
@@ -105,16 +105,16 @@
     			<div class="slide-content">
      				<h2 data-i18n="home.theory.title">🌌 Θεωρία Μαύρων Τρυπών</h2>
      				<p data-i18n="home.theory.text">Μάθε για τη δημιουργία, τα χαρακτηριστικά και τα φαινόμενα που τις περιβάλλουν.</p>
-      				<a href="pages/Theory.html" class="slide-button" data-i18n="home.theory.btn">Διάβασε Περισσότερα</a>
+      				<a href="pages/Theory.html" class="btn btn--primary" data-i18n="home.theory.btn">Διάβασε Περισσότερα</a>
     			</div>
     		</div>
 		
 			<!-- Quiz Slide -->
  			<div class="fp-slide" style="background-image: url('images/quiz-bg.webp');">
     			<div class="slide-content">
-     				<h2 data-i18n="home.quiz.title">🎓 Quiz για εξάσκηση</h2>
+     				<h2 data-i18n="home.quiz.title">🎓 Κουίζ για εξάσκηση</h2>
      				<p data-i18n="home.quiz.text">Δοκίμασε τις γνώσεις σου με ερωτήσεις σχετικές με τη θεωρία των μαύρων τρυπών!</p>
-      				<a href="pages/Quiz.html" class="slide-button" data-i18n="home.quiz.btn">Ξεκίνησε το Quiz</a>
+      				<a href="pages/Quiz.html" class="btn btn--primary" data-i18n="home.quiz.btn">Ξεκίνησε το Κουίζ</a>
     			</div>
     		</div>
 
@@ -123,7 +123,7 @@
     			<div class="slide-content">
       				<h2 data-i18n="home.thesis.title">📘 Διπλωματική Εργασία</h2>
       				<p data-i18n="home.thesis.text">Δες θεωρία, εξισώσεις και αριθμητικά αποτελέσματα από την εργασία.</p>
-      				<a href="pages/Thesis.html" class="slide-button" data-i18n="home.thesis.btn">Εμβάθυνε</a>
+      				<a href="pages/Thesis.html" class="btn btn--primary" data-i18n="home.thesis.btn">Εμβάθυνε</a>
     			</div>
     		</div>
 
@@ -132,7 +132,7 @@
     			<div class="slide-content">
       				<h2 data-i18n="home.contact.title">✉️ Επικοινώνησε μαζί μου</h2>
 		      	<p data-i18n="home.contact.text">Έχεις απορίες ή προτάσεις; Μη διστάσεις να έρθεις σε επαφή.</p>
-      			<a href="pages/Contact.html" class="slide-button" data-i18n="home.contact.btn">Επικοινωνία</a>
+      			<a href="pages/Contact.html" class="btn btn--primary" data-i18n="home.contact.btn">Επικοινωνία</a>
     			</div>
     	 	</div>
 
@@ -145,22 +145,22 @@
 			<div class="dot-nav" role="group" aria-label="Πλοήγηση ενοτήτων" data-i18n-attr="aria-label:home.dots.group">
   				<button type="button" class="dot" data-index="0" aria-label="Σχετικά με το project" data-i18n-attr="aria-label:home.dot.about"></button>
   				<button type="button" class="dot" data-index="1" aria-label="Θεωρία" data-i18n-attr="aria-label:home.dot.theory"></button>
-  				<button type="button" class="dot" data-index="2" aria-label="Quiz" data-i18n-attr="aria-label:home.dot.quiz"></button>
+  				<button type="button" class="dot" data-index="2" aria-label="Κουίζ" data-i18n-attr="aria-label:home.dot.quiz"></button>
 				<button type="button" class="dot" data-index="3" aria-label="Διπλωματική εργασία" data-i18n-attr="aria-label:home.dot.thesis"></button>
 				<button type="button" class="dot" data-index="4" aria-label="Επικοινωνία" data-i18n-attr="aria-label:home.dot.contact"></button>
 			</div>
 
 	</div>
 
+</div>
+
 <!-- ============================================
      ΕΝΟΤΗΤΑ: Footer
 ============================================ -->
 
 	<footer class="site-footer">
-		<p>Created by Tataridis P. R. &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
+		<p><span data-i18n="footer.credit">Δημιουργός: Π. Ρ. Ταταρίδης</span> &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
 	</footer>
-
-	</div>
 </body>
 
 </html>
