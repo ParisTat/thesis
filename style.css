@@ -273,16 +273,21 @@ nav.active .hamburger::after {
         transform: translateX(-50%) translateX(-100%); /* Κεντράρισμα + αρχικά κρυμμένο */
         width: 90%; /* Πλάτος 90% της οθόνης */
         max-width: 400px; /* Μέγιστο πλάτος για μεγάλες οθόνες */
+        /* Ύψος = το ορατό τμήμα της οθόνης (dvh): στα κινητά το 100vh μετράει και κάτω από τις μπάρες του browser */
         height: 100vh;
+        height: 100dvh;
         background: rgba(12, 18, 28, 0.97); /* σκούρο μπλε-γκρι: διακρίνεται από το μαύρο φόντο */
         border-inline: 1px solid rgba(0, 179, 255, 0.45); /* ορατή άκρη του πλαισίου */
         box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
         backdrop-filter: blur(10px);
         flex-direction: column;
-        justify-content: center;
+        /* Ξεκινά από πάνω και κυλά αν δεν χωράει· τα auto margins του πρώτου/τελευταίου li το κεντράρουν όταν χωράει */
+        justify-content: flex-start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         align-items: center; /* Κεντραρισμός οριζόντιος */
-        gap: 35px; /* Μεγάλο κενό μεταξύ links */
-        padding: 40px 20px;
+        gap: clamp(4px, 2dvh, 24px); /* το κενό μικραίνει σε χαμηλές οθόνες */
+        padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
         transition: transform 0.3s, visibility 0s 0.3s;
         visibility: hidden; /* Κλειστό menu: οι σύνδεσμοι δεν παίρνουν εστίαση ούτε διαβάζονται */
     }
@@ -298,9 +303,18 @@ nav.active .hamburger::after {
         text-align: center;
     }
 
+    /* Κεντράρισμα όταν χωράει, χωρίς να κόβεται η κορυφή όταν δεν χωράει */
+    .nav-links li:first-child {
+        margin-top: auto;
+    }
+
+    .nav-links li:last-child {
+        margin-bottom: auto;
+    }
+
     .nav-links li a {
-        font-size: 1.8rem; /* Μεγαλύτερο μέγεθος κειμένου */
-        padding: 15px 0; /* Περισσότερο padding */
+        font-size: clamp(1.25rem, 4.5dvh, 1.6rem); /* μικραίνει σε χαμηλές οθόνες */
+        padding: 12px 0; /* στόχος αφής πάνω από 44px */
         color: white;
         width: 100%;
         text-align: center;
@@ -314,6 +328,7 @@ nav.active .hamburger::after {
         left: 0;
         width: 100%;
         height: 100vh;
+        height: 100dvh;
         background: rgba(0, 0, 0, 0.7);
         backdrop-filter: blur(5px);
         z-index: 10;
@@ -325,7 +340,8 @@ nav.active .hamburger::after {
     .nav-links {
         left: 0;
         width: 80%;
-        height: 100%;
+        height: 100vh;
+        height: 100dvh;
         transform: translateX(-100%);
     }
 
