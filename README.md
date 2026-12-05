@@ -2,6 +2,11 @@
 
 An educational website about black holes, written in Greek with an English version, that is also the subject of a diploma thesis.
 
+> **Exploring Black Holes Through an Educational Website**
+> *Μια εκπαιδευτική ιστοσελίδα για την εξερεύνηση των μελανών οπών*
+>
+> Supervisors: Στεφανέας Πέτρος, Ζαμαρίας Βασίλειος
+
 - **Live site:** https://paristat.github.io/thesis/
 - **Thesis PDF (Greek):** [ΔΙΠΛΩΜΑΤΙΚΗ ΤΑΤΑΡΙΔΗΣ ΠΑΡΙΣ-ΡΑΦΑΗΛ.pdf](%CE%94%CE%99%CE%A0%CE%9B%CE%A9%CE%9C%CE%91%CE%A4%CE%99%CE%9A%CE%97%20%CE%A4%CE%91%CE%A4%CE%91%CE%A1%CE%99%CE%94%CE%97%CE%A3%20%CE%A0%CE%91%CE%A1%CE%99%CE%A3-%CE%A1%CE%91%CE%A6%CE%91%CE%97%CE%9B.pdf)
 - **Graded version:** the git tag [`v1.0-thesis`](https://github.com/ParisTat/thesis/tree/v1.0-thesis). The site has changed since then (new design, English version, new quiz).
