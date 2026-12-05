@@ -33,6 +33,7 @@
 	--lh-body: 1.65;
 
 	--c-panel: rgba(10, 12, 20, 0.85);   /* σκούρο ημιδιαφανές πλαίσιο (κάρτες, quiz, σημειώσεις) */
+	--glow-box: 0 0 20px rgba(0, 179, 255, 0.6);   /* ο ίδιος φωτεινός κυανός δακτύλιος που έχουν οι κάρτες στο hover */
 	--c-border-strong: rgba(255, 255, 255, 0.45);
 	--panel-h: clamp(30rem, 80vh, 44rem); /* ίδιο ύψος για το πάνω μέρος και κάθε ενότητα της αρχικής */
 
@@ -755,40 +756,42 @@ input[type="radio"] {
 }
 
 @media(max-width : 700px){
+    .quiz-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
     .game-quiz-container{
-        padding: 1rem 0.85rem;
+        padding: 0.75rem 0.7rem;
+        gap: 0.6rem;
     }
     .game-details-container p{
         font-size: 0.95rem;
     }
     .game-question-container{
-        min-height: 9.5rem;     /* στενή οθόνη: οι ερωτήσεις πιάνουν περισσότερες γραμμές */
+        min-height: 0;          /* κινητά: χωρίς δεσμευμένο ύψος, ώστε το "Επόμενη" να ακολουθεί τις επιλογές */
+        padding: 0.25rem 0 0.6rem;
     }
     .game-question-container h2{
-        font-size: 1.1rem;
+        font-size: 1.05rem;
+        line-height: 1.3;
+    }
+    .next-button-container{
+        margin-top: 0.25rem;
     }
     .game-options-container{
-        min-height: 28.5rem;
+        min-height: 0;
+        gap: 0.45rem;
     }
     .game-options-container label{
         font-size: 1rem;        /* ποτέ κάτω από 16px */
-        padding: 0.65rem 0.8rem;
+        min-height: 2.9rem;
+        padding: 0.45rem 0.75rem;
     }
     .modal-content-container{
         width: 100%;
     }
     .modal-content-container h2{
         font-size: 1.2rem;
-    }
-}
-
-/* Πολύ στενά κινητά (360px): οι επιλογές τυλίγονται σε περισσότερες γραμμές */
-@media(max-width : 400px){
-    .game-question-container{
-        min-height: 11rem;
-    }
-    .game-options-container{
-        min-height: 32.5rem;
     }
 }
 
@@ -910,19 +913,13 @@ input[type="radio"] {
 .about-grid {
   display: grid;
   gap: 1.5rem;
-  align-items: start;   /* κάθε κάρτα έχει το ύψος του περιεχομένου της, χωρίς κενό στο κάτω μέρος */
+  align-items: stretch;      /* όλες οι κάρτες ίδιο ύψος */
+  grid-auto-rows: 1fr;       /* ίδιο ύψος σε όλες τις γραμμές, σε κάθε πλάτος */
   width: min(100% - 2 * var(--gutter), var(--container));
   margin: 0 auto var(--space-section);
 
-  /* Default για μεγάλα desktop */
-  grid-template-columns: repeat(3, 1fr);
-}
-
-/* Tablet και μικρότερα */
-@media (max-width: 1024px) {
-  .about-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  /* 2 στήλες: πλατιές κάρτες, λιγότερο κενό κάτω από το σύντομο κείμενο */
+  grid-template-columns: repeat(2, 1fr);
 }
 
 /* Mobile */
@@ -939,7 +936,7 @@ input[type="radio"] {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
-  padding: 2rem;
+  padding: 1.5rem 1.75rem;
   color: white;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -947,7 +944,7 @@ input[type="radio"] {
 /* Hover Animation για τις κάρτες */
 .about-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--glow-box);
 }
 
 /* Τίτλοι των καρτών */
@@ -1046,12 +1043,16 @@ p {
 }
 
 .text-block p {
-    text-align: left;
+    text-align: justify;          /* πλήρης στοίχιση με συλλαβισμό (html lang el/en) και τελευταία γραμμή αριστερά */
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
     text-indent: 1.5em;
     max-width: var(--prose);
     margin-inline: auto;
 }
 
+.text-block > h3,
 .text-block h2,
 .diagram-container h3,
 .gallery-section h2,
@@ -1061,6 +1062,7 @@ p {
 
 .text-block p.caption {
     text-align: center;
+    text-align-last: center;
     text-indent: 0;
 }
 
@@ -1249,7 +1251,7 @@ p {
 
 .type-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 0 20px rgba(0, 179, 255, 0.6);
+    box-shadow: var(--glow-box);
 }
 
 .type-card h3 {
@@ -1402,6 +1404,16 @@ p {
 
 /* ---------- Compatibility ---------- */
 @media (max-width: 600px) {
+    /* Κουμπιά περιεχομένων: ίδιο πλάτος και ύψος, ένα κάτω από το άλλο */
+    .toc-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+    .toc-list .btn {
+        width: 100%;
+        min-height: 48px;
+    }
     .blackhole-page {
         padding-inline: 8px;   /* ευρύτερη στήλη κειμένου σε κινητά */
     }
@@ -1655,8 +1667,8 @@ p {
   padding: 1rem 1.25rem;
   background: var(--c-panel);
   border: 1px solid var(--c-border);
-  border-left: 4px solid var(--c-accent);
   border-radius: var(--radius-md);
+  box-shadow: var(--glow-box);   /* χωρίς πλαϊνή γραμμή: το ίδιο glow με τις κάρτες */
 }
 
 .info-note p {
