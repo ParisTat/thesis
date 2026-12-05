@@ -61,4 +61,9 @@ Paris-Rafail Tataridis
 
 ## License
 
-No license file yet; all rights reserved.
+The source code (HTML, CSS, JavaScript) is released under the [MIT License](LICENSE).
+
+Not covered by the MIT License:
+
+- **The thesis PDF**: all rights reserved by the author; it may also be subject to the terms of the National Technical University of Athens.
+- **Third-party images and media** (for example from NASA or ESO): they keep their original licenses and credits.
