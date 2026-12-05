@@ -5,13 +5,16 @@
 	<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<!-- Τίτλος της ιστοσελίδας -->
-	<title>Μαύρες Τρύπες</title>
+	<title data-i18n="meta.home.title">Μαύρες Τρύπες</title>
+		<meta name="description" content="Εκπαιδευτική ιστοσελίδα για τις μαύρες τρύπες: θεωρία, κουίζ και η διπλωματική εργασία του Πάρι-Ραφαήλ Ταταρίδη (ΕΜΠ)." data-i18n-attr="content:meta.home.desc">
 	<!-- Εικονίδιο της ιστοσελίδας -->	
 	<link rel="icon" type="image/x-icon" href="images/black-hole-color.ico">
 	<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
 	<link rel="stylesheet" type="text/css" href="style.css">
 	<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
-	<script defer src="helpers/burger.js"></script>
+	<script defer src="helpers/i18n-en.js"></script>
+		<script defer src="helpers/i18n.js"></script>
+		<script defer src="helpers/burger.js"></script>
 	<script defer src="helpers/hero_video.js"></script>
 	<script defer src="helpers/home_slider.js"></script>
 </head>
@@ -31,10 +34,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο" data-i18n-attr="alt:nav.logo"></a>
 
 			<!-- Burger κουμπί -->
-			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Μενού" data-i18n-attr="aria-label:nav.menu" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -51,6 +54,13 @@
 				<li><a href="pages/Thesis.html">Thesis</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
 				<li><a href="pages/Contact.html">Contact</a></li>
+				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
+				<li class="lang-li">
+					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
+						<button type="button" class="lang-btn" data-lang="el" lang="el" aria-pressed="true" aria-label="Ελληνικά" data-i18n-attr="aria-label:lang.el">EL</button>
+						<button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English" data-i18n-attr="aria-label:lang.en">EN</button>
+					</div>
+				</li>
 			</ul>
 			<!-- Overlay για blur effect -->
 			<div class="overlay"></div>
@@ -71,7 +81,7 @@
 
 	</div>
 	<div>
-		<h2 class="home-subtitle">
+		<h2 class="home-subtitle" data-i18n="home.subtitle">
 			Τι θα βρεις εδώ
 		</h2>
 
@@ -84,45 +94,45 @@
 			<!-- About Slide -->
 			<div class="fp-slide" style="background-image: url('images/about-bg.webp');">
     			<div class="slide-content">
-     				<h2>ℹ️ Σχετικά με το Project</h2>
-     				<p>Μάθε για τον σκοπό, την τεχνολογία και τη δομή της ιστοσελίδας.</p>
-      				<a href="pages/About.html" class="slide-button">Περισσότερα</a>
+     				<h2 data-i18n="home.about.title">ℹ️ Σχετικά με το Project</h2>
+     				<p data-i18n="home.about.text">Μάθε για τον σκοπό, την τεχνολογία και τη δομή της ιστοσελίδας.</p>
+      				<a href="pages/About.html" class="slide-button" data-i18n="home.about.btn">Περισσότερα</a>
     			</div>
     		</div>
 
 			<!-- Theory Slide -->
 			<div class="fp-slide" style="background-image: url('images/theory-bg.webp');">
     			<div class="slide-content">
-     				<h2>🌌 Θεωρία Μαύρων Τρυπών</h2>
-     				<p>Μάθε για τη δημιουργία, τα χαρακτηριστικά και τα φαινόμενα που τις περιβάλλουν.</p>
-      				<a href="pages/Theory.html" class="slide-button">Διάβασε Περισσότερα</a>
+     				<h2 data-i18n="home.theory.title">🌌 Θεωρία Μαύρων Τρυπών</h2>
+     				<p data-i18n="home.theory.text">Μάθε για τη δημιουργία, τα χαρακτηριστικά και τα φαινόμενα που τις περιβάλλουν.</p>
+      				<a href="pages/Theory.html" class="slide-button" data-i18n="home.theory.btn">Διάβασε Περισσότερα</a>
     			</div>
     		</div>
 		
 			<!-- Quiz Slide -->
  			<div class="fp-slide" style="background-image: url('images/quiz-bg.webp');">
     			<div class="slide-content">
-     				<h2>🎓 Quiz για εξάσκηση</h2>
-     				<p>Δοκίμασε τις γνώσεις σου με ερωτήσεις σχετικές με τη θεωρία των μαύρων τρυπών!</p>
-      				<a href="pages/Quiz.html" class="slide-button">Ξεκίνησε το Quiz</a>
+     				<h2 data-i18n="home.quiz.title">🎓 Quiz για εξάσκηση</h2>
+     				<p data-i18n="home.quiz.text">Δοκίμασε τις γνώσεις σου με ερωτήσεις σχετικές με τη θεωρία των μαύρων τρυπών!</p>
+      				<a href="pages/Quiz.html" class="slide-button" data-i18n="home.quiz.btn">Ξεκίνησε το Quiz</a>
     			</div>
     		</div>
 
 			<!-- Thesis Slide -->
   			<div class="fp-slide" style="background-image: url('images/thesis-bg.webp');">
     			<div class="slide-content">
-      				<h2>📘 Διπλωματική Εργασία</h2>
-      				<p>Δες θεωρία, εξισώσεις και αριθμητικά αποτελέσματα από την εργασία.</p>
-      				<a href="pages/Thesis.html" class="slide-button">Εμβάθυνε</a>
+      				<h2 data-i18n="home.thesis.title">📘 Διπλωματική Εργασία</h2>
+      				<p data-i18n="home.thesis.text">Δες θεωρία, εξισώσεις και αριθμητικά αποτελέσματα από την εργασία.</p>
+      				<a href="pages/Thesis.html" class="slide-button" data-i18n="home.thesis.btn">Εμβάθυνε</a>
     			</div>
     		</div>
 
 			 <!-- Contact Slide -->
   			<div class="fp-slide" style="background-image: url('images/contact-bg.webp');">
     			<div class="slide-content">
-      				<h2>✉️ Επικοινώνησε μαζί μου</h2>
-		      	<p>Έχεις απορίες ή προτάσεις; Μη διστάσεις να έρθεις σε επαφή.</p>
-      			<a href="pages/Contact.html" class="slide-button">Επικοινωνία</a>
+      				<h2 data-i18n="home.contact.title">✉️ Επικοινώνησε μαζί μου</h2>
+		      	<p data-i18n="home.contact.text">Έχεις απορίες ή προτάσεις; Μη διστάσεις να έρθεις σε επαφή.</p>
+      			<a href="pages/Contact.html" class="slide-button" data-i18n="home.contact.btn">Επικοινωνία</a>
     			</div>
     	 	</div>
 
@@ -132,12 +142,12 @@
      ΕΝΟΤΗΤΑ: Dot Navigation
 ============================================ -->
 
-			<div class="dot-nav" role="group" aria-label="Πλοήγηση ενοτήτων">
-  				<button type="button" class="dot" data-index="0" aria-label="Σχετικά με το project"></button>
-  				<button type="button" class="dot" data-index="1" aria-label="Θεωρία"></button>
-  				<button type="button" class="dot" data-index="2" aria-label="Quiz"></button>
-				<button type="button" class="dot" data-index="3" aria-label="Διπλωματική εργασία"></button>
-				<button type="button" class="dot" data-index="4" aria-label="Επικοινωνία"></button>
+			<div class="dot-nav" role="group" aria-label="Πλοήγηση ενοτήτων" data-i18n-attr="aria-label:home.dots.group">
+  				<button type="button" class="dot" data-index="0" aria-label="Σχετικά με το project" data-i18n-attr="aria-label:home.dot.about"></button>
+  				<button type="button" class="dot" data-index="1" aria-label="Θεωρία" data-i18n-attr="aria-label:home.dot.theory"></button>
+  				<button type="button" class="dot" data-index="2" aria-label="Quiz" data-i18n-attr="aria-label:home.dot.quiz"></button>
+				<button type="button" class="dot" data-index="3" aria-label="Διπλωματική εργασία" data-i18n-attr="aria-label:home.dot.thesis"></button>
+				<button type="button" class="dot" data-index="4" aria-label="Επικοινωνία" data-i18n-attr="aria-label:home.dot.contact"></button>
 			</div>
 
 	</div>

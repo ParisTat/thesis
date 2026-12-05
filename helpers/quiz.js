@@ -8,7 +8,14 @@ const questions = [
         optionB: "Ο Albert Einstein",
         optionC: "Ο Stephen Hawking",
         optionD: "Ο Karl Schwarzschild",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "Who first proposed, in the late 18th century, the existence of \"dark stars\" from which not even light can escape?",
+            optionA: "John Michell",
+            optionB: "Albert Einstein",
+            optionC: "Stephen Hawking",
+            optionD: "Karl Schwarzschild"
+        }
     },
     {
         question: "Τι είναι ο ορίζοντας γεγονότων μιας μαύρης τρύπας;",
@@ -16,7 +23,14 @@ const questions = [
         optionB: "Το όριο πέρα από το οποίο τίποτα, ούτε καν το φως, δεν μπορεί να επιστρέψει",
         optionC: "Ο δίσκος από αέριο που περιστρέφεται γύρω από τη μαύρη τρύπα",
         optionD: "Το σημείο στο κέντρο όπου η πυκνότητα γίνεται άπειρη",
-        correctOption: "optionB"
+        correctOption: "optionB",
+        en: {
+            question: "What is the event horizon of a black hole?",
+            optionA: "A solid surface on which matter falling into the black hole crashes",
+            optionB: "The boundary beyond which nothing, not even light, can return",
+            optionC: "The disk of gas orbiting the black hole",
+            optionD: "The point at the centre where the density becomes infinite"
+        }
     },
     {
         question: "Τι είναι η μοναδικότητα στο κέντρο μιας μαύρης τρύπας;",
@@ -24,7 +38,14 @@ const questions = [
         optionB: "Ο πυρήνας του άστρου που κατέρρευσε, ο οποίος συνεχίζει να καίει καύσιμο",
         optionC: "Το σημείο όπου, σύμφωνα με τη Γενική Σχετικότητα, η πυκνότητα γίνεται άπειρη",
         optionD: "Η περιοχή όπου ο χωροχρόνος περιστρέφεται μαζί με τη μαύρη τρύπα",
-        correctOption: "optionC"
+        correctOption: "optionC",
+        en: {
+            question: "What is the singularity at the centre of a black hole?",
+            optionA: "The boundary beyond which light cannot escape",
+            optionB: "The core of the collapsed star, which keeps burning fuel",
+            optionC: "The point where, according to General Relativity, the density becomes infinite",
+            optionD: "The region where spacetime rotates along with the black hole"
+        }
     },
     {
         question: "Ποια δήλωση για τον δίσκο συσσώρευσης είναι σωστή;",
@@ -32,7 +53,14 @@ const questions = [
         optionB: "Είναι ο ορίζοντας γεγονότων όπως φαίνεται από το πλάι",
         optionC: "Είναι ένα στρώμα φωτός που έχει παγιδευτεί στη μοναδικότητα",
         optionD: "Είναι θερμό αέριο που περιστρέφεται γύρω από τη μαύρη τρύπα, χωρίς να είναι μέρος της",
-        correctOption: "optionD"
+        correctOption: "optionD",
+        en: {
+            question: "Which statement about the accretion disk is correct?",
+            optionA: "It is the interior of the black hole and exists in every black hole",
+            optionB: "It is the event horizon seen edge-on",
+            optionC: "It is a layer of light trapped in the singularity",
+            optionD: "It is hot gas orbiting the black hole without being part of it"
+        }
     },
     {
         question: "Η ίδια η μαύρη τρύπα δεν εκπέμπει φως. Πώς μπορούμε τότε να ανιχνεύσουμε μια μαύρη τρύπα που έχει δίσκο συσσώρευσης;",
@@ -40,7 +68,14 @@ const questions = [
         optionB: "Ο ορίζοντας γεγονότων λάμπει με ορατό φως, όπως η επιφάνεια ενός άστρου",
         optionC: "Η μοναδικότητα εκπέμπει ραδιοκύματα που φτάνουν ως τη Γη",
         optionD: "Ο ήχος της μεταδίδεται μέσα από το διαστρικό αέριο και φτάνει στα όργανά μας",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "A black hole itself emits no light. How, then, can we detect a black hole that has an accretion disk?",
+            optionA: "The gas of the disk is heated to extreme temperatures and emits X-rays, which telescopes record",
+            optionB: "The event horizon glows with visible light, like the surface of a star",
+            optionC: "The singularity emits radio waves that reach Earth",
+            optionD: "Its sound travels through interstellar gas and reaches our instruments"
+        }
     },
     {
         question: "Γιατί η σύντηξη του σιδήρου σηματοδοτεί το τέλος της ζωής ενός πολύ μεγάλου άστρου;",
@@ -48,7 +83,14 @@ const questions = [
         optionB: "Επειδή δεν αποδίδει ενέργεια, οπότε ο πυρήνας χάνει την πίεση που τον στήριζε απέναντι στη βαρύτητα",
         optionC: "Επειδή ο σίδηρος απορροφά όλο το υδρογόνο που απομένει στο άστρο",
         optionD: "Επειδή ο σίδηρος αυξάνει τη βαρύτητα του άστρου, χωρίς να αλλάζει την πίεση",
-        correctOption: "optionB"
+        correctOption: "optionB",
+        en: {
+            question: "Why does the fusion of iron mark the end of the life of a very massive star?",
+            optionA: "Because iron is radioactive and breaks up the core of the star",
+            optionB: "Because fusing iron releases no energy, so the core loses the pressure that supported it against gravity",
+            optionC: "Because iron absorbs all the hydrogen left in the star",
+            optionD: "Because iron increases the star's gravity without changing the pressure"
+        }
     },
     {
         question: "Τι προκαλεί την έκρηξη σουπερνόβα σε ένα πολύ μεγάλο άστρο;",
@@ -56,7 +98,14 @@ const questions = [
         optionB: "Η απότομη αύξηση της σύντηξης υδρογόνου στο εξωτερικό του στρώμα",
         optionC: "Η κατάρρευση του πυρήνα του, που εκτινάσσει τα εξωτερικά στρώματα στο διάστημα",
         optionD: "Η απορρόφηση μιας μαύρης τρύπας από το άστρο",
-        correctOption: "optionC"
+        correctOption: "optionC",
+        en: {
+            question: "What causes the supernova explosion of a very massive star?",
+            optionA: "Its collision with a neighbouring star",
+            optionB: "A sudden increase in hydrogen fusion in its outer layer",
+            optionC: "The collapse of its core, which blasts the outer layers into space",
+            optionD: "The star absorbing a black hole"
+        }
     },
     {
         question: "Τι μπορεί να απομείνει από τον πυρήνα ενός πολύ μεγάλου άστρου μετά από μια σουπερνόβα;",
@@ -64,7 +113,14 @@ const questions = [
         optionB: "Ένα πλανητικό νεφέλωμα χωρίς κανένα συμπαγές υπόλειμμα",
         optionC: "Ένας κόκκινος γίγαντας που ξεκινά να συντήκει υδρογόνο από την αρχή",
         optionD: "Ένας αστέρας νετρονίων ή, αν ο πυρήνας έχει αρκετή μάζα, μια μαύρη τρύπα",
-        correctOption: "optionD"
+        correctOption: "optionD",
+        en: {
+            question: "What can remain of the core of a very massive star after a supernova?",
+            optionA: "Always a black hole, regardless of the mass of the core",
+            optionB: "A planetary nebula with no compact remnant at all",
+            optionC: "A red giant that starts fusing hydrogen all over again",
+            optionD: "A neutron star or, if the core has enough mass, a black hole"
+        }
     },
     {
         question: "Τι είναι μια «αποτυχημένη σουπερνόβα»;",
@@ -72,7 +128,14 @@ const questions = [
         optionB: "Μια έκρηξη που διαλύει εντελώς το άστρο και δεν αφήνει κανένα υπόλειμμα",
         optionC: "Μια σουπερνόβα που φαίνεται από τη Γη δύο φορές λόγω βαρυτικού φακού",
         optionD: "Μια μαύρη τρύπα που εξαφανίζεται, επειδή το άστρο της επιστρέφει στην κανονική του μορφή",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "What is a \"failed supernova\"?",
+            optionA: "A massive star that probably collapses into a black hole almost without an explosion",
+            optionB: "An explosion that completely destroys the star and leaves no remnant",
+            optionC: "A supernova that appears twice from Earth because of gravitational lensing",
+            optionD: "A black hole that disappears because its star returns to its normal form"
+        }
     },
     {
         question: "Ποια είναι, περίπου, η ελάχιστη μάζα του συμπαγούς υπολείμματος ώστε να μη σταθεροποιηθεί ως αστέρας νετρονίων αλλά να γίνει μαύρη τρύπα;",
@@ -80,7 +143,14 @@ const questions = [
         optionB: "Περίπου 1,4 ηλιακές μάζες",
         optionC: "Περίπου 2 έως 3 ηλιακές μάζες",
         optionD: "Περίπου 1.000 ηλιακές μάζες",
-        correctOption: "optionC"
+        correctOption: "optionC",
+        en: {
+            question: "Roughly what is the minimum mass of a compact remnant for it not to settle as a neutron star but to become a black hole?",
+            optionA: "About 0.5 solar masses",
+            optionB: "About 1.4 solar masses",
+            optionC: "About 2 to 3 solar masses",
+            optionD: "About 1,000 solar masses"
+        }
     },
     {
         question: "Ποιο είδος μαύρης τρύπας δημιουργείται από την κατάρρευση ενός πολύ μεγάλου άστρου;",
@@ -88,7 +158,14 @@ const questions = [
         optionB: "Η υπερμεγέθης μαύρη τρύπα",
         optionC: "Η πρωτογενής μαύρη τρύπα",
         optionD: "Καμία, επειδή οι μαύρες τρύπες δεν σχηματίζονται ποτέ από άστρα",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "Which type of black hole is created by the collapse of a very massive star?",
+            optionA: "The stellar black hole",
+            optionB: "The supermassive black hole",
+            optionC: "The primordial black hole",
+            optionD: "None, because black holes never form from stars"
+        }
     },
     {
         question: "Ποιο είδος μαύρης τρύπας έχει μάζα ανάμεσα σε αυτή των αστρικών και των υπερμεγέθων και πιθανόν σχηματίζεται από τη συγχώνευση πολλών αστρικών μαύρων τρυπών;",
@@ -96,7 +173,14 @@ const questions = [
         optionB: "Η ενδιάμεση μαύρη τρύπα",
         optionC: "Η περιστρεφόμενη μαύρη τρύπα Kerr",
         optionD: "Ο αστέρας νετρονίων",
-        correctOption: "optionB"
+        correctOption: "optionB",
+        en: {
+            question: "Which type of black hole has a mass between that of stellar and supermassive ones and probably forms from the merging of many stellar black holes?",
+            optionA: "The primordial black hole",
+            optionB: "The intermediate-mass black hole",
+            optionC: "The rotating Kerr black hole",
+            optionD: "The neutron star"
+        }
     },
     {
         question: "Ποιο είδος μαύρης τρύπας έχει μάζα εκατομμυρίων έως και δισεκατομμυρίων φορών τη μάζα του Ήλιου;",
@@ -104,7 +188,14 @@ const questions = [
         optionB: "Η πρωτογενής μαύρη τρύπα",
         optionC: "Η υπερμεγέθης μαύρη τρύπα",
         optionD: "Η ενδιάμεση μαύρη τρύπα",
-        correctOption: "optionC"
+        correctOption: "optionC",
+        en: {
+            question: "Which type of black hole has a mass of millions to billions of times the mass of the Sun?",
+            optionA: "The stellar black hole",
+            optionB: "The primordial black hole",
+            optionC: "The supermassive black hole",
+            optionD: "The intermediate-mass black hole"
+        }
     },
     {
         question: "Ποια μαύρη τρύπα βρίσκεται στο κέντρο του Γαλαξία μας;",
@@ -112,7 +203,14 @@ const questions = [
         optionB: "Ο Cygnus X-1",
         optionC: "Ο Gaia BH1",
         optionD: "Ο Τοξότης A*",
-        correctOption: "optionD"
+        correctOption: "optionD",
+        en: {
+            question: "Which black hole lies at the centre of our Galaxy?",
+            optionA: "M87*",
+            optionB: "Cygnus X-1",
+            optionC: "Gaia BH1",
+            optionD: "Sagittarius A*"
+        }
     },
     {
         question: "Τι απεικονίζει η πρώτη εικόνα μαύρης τρύπας (M87*, 2019) που δημοσίευσε το Event Horizon Telescope;",
@@ -120,7 +218,14 @@ const questions = [
         optionB: "Τη στερεή επιφάνεια της μαύρης τρύπας, φωτισμένη από τα κοντινά άστρα",
         optionC: "Τη μοναδικότητα στο κέντρο της μαύρης τρύπας",
         optionD: "Ένα άστρο ακριβώς τη στιγμή που περνά τον ορίζοντα γεγονότων",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "What does the first image of a black hole (M87*, 2019), released by the Event Horizon Telescope, show?",
+            optionA: "The shadow of the black hole against the glowing gas surrounding it",
+            optionB: "The solid surface of the black hole, lit by nearby stars",
+            optionC: "The singularity at the centre of the black hole",
+            optionD: "A star at the very moment it crosses the event horizon"
+        }
     },
     {
         question: "Τι ανίχνευσε για πρώτη φορά το LIGO το 2015;",
@@ -128,7 +233,14 @@ const questions = [
         optionB: "Βαρυτικά κύματα από τη συγχώνευση δύο μαύρων τρυπών",
         optionC: "Νετρίνα από μια σουπερνόβα στον Γαλαξία μας",
         optionD: "Φως που διέφυγε από το εσωτερικό ενός ορίζοντα γεγονότων",
-        correctOption: "optionB"
+        correctOption: "optionB",
+        en: {
+            question: "What did LIGO detect for the first time in 2015?",
+            optionA: "X-rays from the accretion disk of Sagittarius A*",
+            optionB: "Gravitational waves from the merger of two black holes",
+            optionC: "Neutrinos from a supernova in our Galaxy",
+            optionD: "Light that escaped from inside an event horizon"
+        }
     },
     {
         question: "Τι είναι η εργόσφαιρα μιας περιστρεφόμενης μαύρης τρύπας;",
@@ -136,7 +248,14 @@ const questions = [
         optionB: "Το εξωτερικό στρώμα αερίου του δίσκου συσσώρευσης",
         optionC: "Η περιοχή γύρω από μια περιστρεφόμενη μαύρη τρύπα όπου ο χωροχρόνος συμπαρασύρεται τόσο έντονα ώστε κανένα σώμα δεν μπορεί να μείνει ακίνητο",
         optionD: "Το όριο της σκιάς που φαίνεται στις εικόνες του Event Horizon Telescope",
-        correctOption: "optionC"
+        correctOption: "optionC",
+        en: {
+            question: "What is the ergosphere of a rotating black hole?",
+            optionA: "The interior of the event horizon, where the singularity lies",
+            optionB: "The outer layer of gas of the accretion disk",
+            optionC: "The region around a rotating black hole where spacetime is dragged so strongly that no body can remain at rest",
+            optionD: "The edge of the shadow seen in Event Horizon Telescope images"
+        }
     },
     {
         question: "Τι προβλέπει η διαδικασία Penrose;",
@@ -144,7 +263,14 @@ const questions = [
         optionB: "Ότι ένα αντικείμενο που διασπάται στην εργόσφαιρα μπορεί να αφήσει ένα κομμάτι να πέσει μέσα και το άλλο να φύγει με περισσότερη ενέργεια",
         optionC: "Ότι η ύλη του δίσκου συσσώρευσης πέφτει πάντα κατευθείαν στη μοναδικότητα",
         optionD: "Ότι δύο μαύρες τρύπες που συγχωνεύονται εκπέμπουν φως αντί για βαρυτικά κύματα",
-        correctOption: "optionB"
+        correctOption: "optionB",
+        en: {
+            question: "What does the Penrose process predict?",
+            optionA: "That a black hole gradually loses mass and eventually evaporates",
+            optionB: "That an object that splits apart in the ergosphere can let one piece fall in while the other escapes with more energy",
+            optionC: "That the matter of the accretion disk always falls straight into the singularity",
+            optionD: "That two merging black holes emit light instead of gravitational waves"
+        }
     },
     {
         question: "Τι είναι το φαινόμενο spaghettification;",
@@ -152,7 +278,14 @@ const questions = [
         optionB: "Η συμπίεση ενός αντικειμένου σε σφαίρα, καθώς πλησιάζει τη μαύρη τρύπα",
         optionC: "Η διάσπαση της ύλης σε φως όταν περνά τον ορίζοντα γεγονότων",
         optionD: "Η περιστροφή ενός αντικειμένου γύρω από τον άξονά του με όλο και μεγαλύτερη ταχύτητα",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "What is the phenomenon of spaghettification?",
+            optionA: "The stretching of an object because gravity is stronger at its near end than at its far end",
+            optionB: "The compression of an object into a sphere as it approaches the black hole",
+            optionC: "The breakdown of matter into light as it crosses the event horizon",
+            optionD: "The spinning of an object about its axis at an ever greater speed"
+        }
     },
     {
         question: "Πώς λειτουργεί μια μαύρη τρύπα ως βαρυτικός φακός;",
@@ -160,7 +293,14 @@ const questions = [
         optionB: "Η μαύρη τρύπα απορροφά όλο το φως, οπότε τα αντικείμενα πίσω της δεν φαίνονται καθόλου",
         optionC: "Η μαύρη τρύπα εκπέμπει φως που μεγεθύνει τα γειτονικά της άστρα",
         optionD: "Η καμπύλωση του χωροχρόνου λυγίζει το φως από αντικείμενα που βρίσκονται πίσω της και παραμορφώνει ή πολλαπλασιάζει την εικόνα τους",
-        correctOption: "optionD"
+        correctOption: "optionD",
+        en: {
+            question: "How does a black hole act as a gravitational lens?",
+            optionA: "The black hole reflects starlight off the event horizon, like a mirror",
+            optionB: "The black hole absorbs all light, so objects behind it are not visible at all",
+            optionC: "The black hole emits light that magnifies its neighbouring stars",
+            optionD: "The curvature of spacetime bends the light from objects behind it and distorts or multiplies their image"
+        }
     },
     {
         question: "Τι είναι η ακτίνα Schwarzschild;",
@@ -168,7 +308,14 @@ const questions = [
         optionB: "Η απόσταση από τη μαύρη τρύπα μέχρι το πλησιέστερο άστρο",
         optionC: "Η μέγιστη ακτίνα που φτάνει ένα άστρο πριν εκραγεί ως σουπερνόβα",
         optionD: "Η ακτίνα του δίσκου συσσώρευσης γύρω από τη μαύρη τρύπα",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "What is the Schwarzschild radius?",
+            optionA: "The radius to which a body must be compressed to become a black hole (the event horizon radius of a non-rotating black hole)",
+            optionB: "The distance from the black hole to the nearest star",
+            optionC: "The maximum radius a star reaches before exploding as a supernova",
+            optionD: "The radius of the accretion disk around the black hole"
+        }
     },
     {
         question: "Σε περίπου ποια ακτίνα θα έπρεπε να συμπιεστεί η Γη, ώστε να γίνει μαύρη τρύπα;",
@@ -176,7 +323,14 @@ const questions = [
         optionB: "Περίπου 9 m",
         optionC: "Περίπου 9 mm",
         optionD: "Περίπου 9.000 km",
-        correctOption: "optionC"
+        correctOption: "optionC",
+        en: {
+            question: "To roughly what radius would the Earth have to be compressed to become a black hole?",
+            optionA: "About 9 km",
+            optionB: "About 9 m",
+            optionC: "About 9 mm",
+            optionD: "About 9,000 km"
+        }
     },
     {
         question: "Πώς εξηγεί η Γενική Σχετικότητα του Αϊνστάιν τη βαρύτητα;",
@@ -184,7 +338,14 @@ const questions = [
         optionB: "Ως ηλεκτρομαγνητική έλξη ανάμεσα στα σώματα",
         optionC: "Ως ένα αόρατο υλικό που γεμίζει το διάστημα και ωθεί τα σώματα μεταξύ τους",
         optionD: "Ως αποτέλεσμα της καμπύλωσης του χωροχρόνου από τη μάζα και την ενέργεια",
-        correctOption: "optionD"
+        correctOption: "optionD",
+        en: {
+            question: "How does Einstein's General Relativity explain gravity?",
+            optionA: "As a force exerted only by stars and black holes",
+            optionB: "As an electromagnetic attraction between bodies",
+            optionC: "As an invisible material that fills space and pushes bodies together",
+            optionD: "As the result of the curvature of spacetime by mass and energy"
+        }
     },
     {
         question: "Τι είναι οι πρωτογενείς μαύρες τρύπες;",
@@ -192,7 +353,14 @@ const questions = [
         optionB: "Οι πρώτες μαύρες τρύπες που παρατηρήθηκαν, στο κέντρο του Γαλαξία μας",
         optionC: "Μαύρες τρύπες που σχηματίζονται σήμερα από την κατάρρευση άστρων",
         optionD: "Μαύρες τρύπες που έχουν δημιουργηθεί σε εργαστήριο και μελετώνται άμεσα",
-        correctOption: "optionA"
+        correctOption: "optionA",
+        en: {
+            question: "What are primordial black holes?",
+            optionA: "Hypothetical black holes that may have formed right after the Big Bang and have not been confirmed",
+            optionB: "The first black holes ever observed, at the centre of our Galaxy",
+            optionC: "Black holes that form today from the collapse of stars",
+            optionD: "Black holes created in a laboratory and studied directly"
+        }
     },
     {
         question: "Αν ο Ήλιος αντικαθιστόταν ξαφνικά από μια μαύρη τρύπα με την ίδια μάζα, τι θα συνέβαινε στις τροχιές των πλανητών;",
@@ -200,7 +368,14 @@ const questions = [
         optionB: "Οι πλανήτες θα συνέχιζαν να κινούνται στις ίδιες τροχιές, αφού η βαρυτική έλξη από μακριά θα ήταν η ίδια",
         optionC: "Οι πλανήτες θα εκτοξεύονταν έξω από το Ηλιακό Σύστημα, επειδή η βαρύτητα θα γινόταν απωστική",
         optionD: "Οι τροχιές θα έσφιγγαν σταδιακά, επειδή η μαύρη τρύπα «ρουφά» ό,τι βρίσκεται κοντά της",
-        correctOption: "optionB"
+        correctOption: "optionB",
+        en: {
+            question: "If the Sun were suddenly replaced by a black hole of the same mass, what would happen to the planets' orbits?",
+            optionA: "The Earth would immediately fall into the black hole",
+            optionB: "The planets would keep moving in the same orbits, since the gravitational pull from far away would be the same",
+            optionC: "The planets would be flung out of the Solar System, because gravity would become repulsive",
+            optionD: "The orbits would gradually tighten, because the black hole \"sucks in\" everything near it"
+        }
     }
 ]
 
@@ -208,6 +383,7 @@ const questions = [
 const QUESTIONS_PER_ROUND = 10 // Πλήθος ερωτήσεων σε κάθε γύρο του quiz (η μοναδική τιμή που το ορίζει)
 
 let shuffledQuestions = [] // Κενός πίνακας για να κρατάει τις τυχαία επιλεγμένες ερωτήσεις
+let displayedQuestion = null // Η ερώτηση που φαίνεται τώρα (μένει σωστή και όσο ο δείκτης έχει ήδη προχωρήσει στο feedback)
 let answerLocked = false // true όσο εμφανίζεται το χρωματικό feedback, ώστε να μην γίνει δεύτερη απάντηση
 
 function handleQuestions() { 
@@ -235,13 +411,24 @@ function NextQuestion(index) {
     document.querySelectorAll(".questions-total").forEach((el) => { el.textContent = QUESTIONS_PER_ROUND })
     document.getElementById("question-number").textContent = questionNumber
     document.getElementById("player-score").textContent = playerScore
-    document.getElementById("display-question").textContent = currentQuestion.question;
-    document.getElementById("option-one-label").textContent = currentQuestion.optionA;
-    document.getElementById("option-two-label").textContent = currentQuestion.optionB;
-    document.getElementById("option-three-label").textContent = currentQuestion.optionC;
-    document.getElementById("option-four-label").textContent = currentQuestion.optionD;
-
+    displayedQuestion = currentQuestion
+    renderQuestionText()
 }
+
+// Γράφει το κείμενο της ερώτησης και των επιλογών στην τρέχουσα γλώσσα (το πεδίο en κάθε ερώτησης έχει τα αγγλικά)
+function renderQuestionText() {
+    if (!displayedQuestion) return
+    const english = window.i18n && window.i18n.lang() === "en" && displayedQuestion.en
+    const text = english ? displayedQuestion.en : displayedQuestion
+    document.getElementById("display-question").textContent = text.question;
+    document.getElementById("option-one-label").textContent = text.optionA;
+    document.getElementById("option-two-label").textContent = text.optionB;
+    document.getElementById("option-three-label").textContent = text.optionC;
+    document.getElementById("option-four-label").textContent = text.optionD;
+}
+
+// Αλλαγή γλώσσας στη μέση του γύρου: ξαναγράφεται μόνο το κείμενο, η πρόοδος και το σκορ μένουν ως έχουν
+document.addEventListener("languagechange", renderQuestionText)
 
 
 function checkForAnswer() {
@@ -345,28 +532,41 @@ function unCheckRadioButtons() {
     }
 }
 
+// Το σχόλιο του τελικού σκορ (key + ελληνικό κείμενο), ώστε να ξαναγράφεται όταν αλλάζει η γλώσσα
+let lastRemark = null
+
+function showRemark() {
+    if (lastRemark) document.getElementById('remarks').textContent = window.i18n.t(lastRemark.key, lastRemark.greek)
+}
+document.addEventListener("languagechange", showRemark)
+
 // Συνάρτηση για όταν έχουν απαντηθεί όλες οι ερωτήσεις
 function handleEndGame() {
+    let remarkKey = null
     let remark = null
     let remarkColor = null
 
     // Έλεγχος για την απόδοση του παίκτη και επιλογή αντίστοιχου χρώματος στο σχόλιο
     if (playerScore <= 3) {
+        remarkKey = "quiz.remark.bad"
         remark = "Κακή Βαθμολογία! Συνέχισε την προσπάθεια."
         remarkColor = "red"
     }
     else if (playerScore >= 4 && playerScore < 7) {
+        remarkKey = "quiz.remark.mid"
         remark = "Μέτρια Βαθμολογία. Μπορείς και καλύτερα."
         remarkColor = "orange"
     }
     else if (playerScore >= 7) {
+        remarkKey = "quiz.remark.good"
         remark = "Συγχαρητήρια! Συνέχισε την καλή δουλειά!"
         remarkColor = "green"
     }
     const playerGrade = (playerScore / QUESTIONS_PER_ROUND) * 100
 
     // Δεδομένα για την εμφάνιση στον πίνακα του σκορ
-    document.getElementById('remarks').textContent = remark
+    lastRemark = { key: remarkKey, greek: remark }
+    showRemark()
     document.getElementById('remarks').style.color = remarkColor
     document.getElementById('grade-percentage').textContent = playerGrade
     document.getElementById('wrong-answers').textContent = wrongAttempt

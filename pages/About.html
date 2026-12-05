@@ -6,12 +6,15 @@
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title>About | Μαύρες Τρύπες</title>
+		<title data-i18n="meta.about.title">About | Μαύρες Τρύπες</title>
+		<meta name="description" content="Σχετικά με το project: ο σκοπός, οι τεχνολογίες και η δομή της εκπαιδευτικής ιστοσελίδας για τις μαύρες τρύπες." data-i18n-attr="content:meta.about.desc">
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
 		<!-- Σύνδεση με το εξωτερικό CSS αρχείο -->
 		<link rel="stylesheet" type="text/css" href="../style.css">
 		<!-- Σύνδεση με το εξωτερικό JavaScript αρχείο -->
+		<script defer src="../helpers/i18n-en.js"></script>
+		<script defer src="../helpers/i18n.js"></script>
 		<script defer src="../helpers/burger.js"></script>
 	<script defer src="../helpers/hero_video.js"></script>
 	</head>
@@ -33,10 +36,10 @@
 
 		<nav>
 			<!-- Σύνδεσμος με την ιστοσελίδα του ΕΜΠ -->
-			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο"></a>
+			<a href="https://www.ntua.gr/el/" target="_blank"><img src="../images/logo-emp.webp" width="150" height="150" class="logo" alt="Εθνικό Μετσόβιο Πολυτεχνείο" data-i18n-attr="alt:nav.logo"></a>
 
 			<!-- Αλλαγή σε span για ευκολότερο styling -->
-			<button type="button" class="menu-toggle" aria-label="Μενού" aria-expanded="false">
+			<button type="button" class="menu-toggle" aria-label="Μενού" data-i18n-attr="aria-label:nav.menu" aria-expanded="false">
 				<span class="hamburger"></span>
 			</button>
 
@@ -53,6 +56,13 @@
 				<li><a href="Thesis.html">Thesis</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
 				<li><a href="Contact.html">Contact</a></li>
+				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
+				<li class="lang-li">
+					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
+						<button type="button" class="lang-btn" data-lang="el" lang="el" aria-pressed="true" aria-label="Ελληνικά" data-i18n-attr="aria-label:lang.el">EL</button>
+						<button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English" data-i18n-attr="aria-label:lang.en">EN</button>
+					</div>
+				</li>
 			</ul>
 
 			<!-- Overlay για blur effect -->
@@ -66,9 +76,9 @@
 
 		<!-- Εισαγωγικό Hero Text -->
 		<div class="container1 about-section" id="transitionIn">
-			<h1>About the Project</h1>
-				<p>
-        			An interactive website designed to simplify and visualize complex astrophysical concepts surrounding black holes. Built as part of my undergraduate thesis.
+			<h1 data-i18n="about.title">Σχετικά με το Project</h1>
+				<p data-i18n="about.intro">
+        			Μια διαδραστική ιστοσελίδα που απλοποιεί και οπτικοποιεί σύνθετες αστροφυσικές έννοιες γύρω από τις μαύρες τρύπες. Δημιουργήθηκε στο πλαίσιο της διπλωματικής μου εργασίας.
       			</p>
     	</div>
 
@@ -76,66 +86,65 @@
      ΕΝΟΤΗΤΑ: Κάρτες Περιγραφής (Purpose, Technologies κ.λπ.)
 ============================================ -->
 
-	<!-- About Section με τις κάρτες -->
-  	<div class="about-grid">
+	<!-- About Section με τις κάρτες (η σειρά ακολουθεί το nav: Home, About, Theory, Quiz, Thesis, Contact) -->
+	  	<div class="about-grid">
 
-    		<!-- Card: Purpose -->
+			<!-- Card: Purpose -->
 			<div class="about-card">
-      			<h2>🚀 Purpose</h2>
-      			<p>
-        			This website was created as part of my thesis, aiming to provide an interactive and educational experience about black holes.
-        			It combines scientific theory with user-friendly navigation and engaging content.
-      			</p>
-    		</div>
+				<h2 data-i18n="about.purpose.title">🚀 Σκοπός</h2>
+				<p data-i18n="about.purpose.text">
+					Η ιστοσελίδα δημιουργήθηκε στο πλαίσιο της διπλωματικής μου εργασίας, με στόχο μια διαδραστική και εκπαιδευτική εμπειρία γύρω από τις μαύρες τρύπες.
+					Συνδυάζει την επιστημονική θεωρία με εύχρηστη πλοήγηση και ελκυστικό περιεχόμενο.
+				</p>
+			</div>
 
 			<!-- Card: Technologies -->
-    		<div class="about-card">
-      			<h2>🛠️ Technologies</h2>
-      			<ul>
-       	 			<li>HTML5</li>
-        			<li>CSS3 (Custom, Responsive)</li>
-        			<li>Vanilla JavaScript</li>
-      			</ul>
-    		</div>
+			<div class="about-card">
+				<h2 data-i18n="about.tech.title">🛠️ Τεχνολογίες</h2>
+				<ul>
+					<li>HTML5</li>
+					<li data-i18n="about.tech.css">CSS3 (προσαρμοσμένο, responsive)</li>
+					<li>Vanilla JavaScript</li>
+				</ul>
+			</div>
 
 			<!-- Card: Structure -->
-    		<div class="about-card">
-      			<h2>📁 Structure</h2>
-      			<p>
-        			The website consists of six main sections:<br>
-        			<strong>Home</strong>, <strong>About</strong>, <strong>Theory</strong>, <strong>Quiz</strong>, <strong>Thesis</strong> and <strong>Contact</strong>.
-      			</p>
-    		</div>
+			<div class="about-card">
+				<h2 data-i18n="about.structure.title">📁 Δομή</h2>
+				<p data-i18n-html="about.structure.text">
+					Η ιστοσελίδα αποτελείται από έξι κύριες ενότητες:<br>
+					<strong>Home</strong>, <strong>About</strong>, <strong>Theory</strong>, <strong>Quiz</strong>, <strong>Thesis</strong> και <strong>Contact</strong>.
+				</p>
+			</div>
 
 			<!-- Card: Tools & Credits -->
-    		<div class="about-card">
-      			<h2>🎨 Tools & Credits</h2>
-      			<p>
-        			Built using Visual Studio Code.<br>
-        			Graphics and assets were generated via Photoshop and AI-based tools.<br>
-        			Scientific content based on academic research in black hole physics.
-      			</p>
-    		</div>
-
-			<!-- Card: Design Approach (Extra Card 1) -->
 			<div class="about-card">
-        		<h2>🎯 Design Approach</h2>
-        		<p>
-          			The website adopts a minimal, clean aesthetic with an emphasis on readability.
-          			Techniques like glassmorphism, smooth transitions, and responsive layouts were applied to enhance the user experience.
-        		</p>
-      		</div>
+				<h2 data-i18n="about.tools.title">🎨 Εργαλεία &amp; Πηγές</h2>
+				<p data-i18n-html="about.tools.text">
+					Φτιάχτηκε με το Visual Studio Code.<br>
+					Τα γραφικά και το υλικό δημιουργήθηκαν με Photoshop και εργαλεία τεχνητής νοημοσύνης.<br>
+					Το επιστημονικό περιεχόμενο βασίζεται σε ακαδημαϊκή έρευνα στη φυσική των μαύρων τρυπών.
+				</p>
+			</div>
 
-			<!-- Card: Future Improvements (Extra Card 2) -->
-     		<div class="about-card">
-       			<h2>🚧 Future Improvements</h2>
-        		<p>
-          			Possible upgrades include adding more interactive simulations, deeper quizzes with scoring, user score memory and statistics, and multilingual support.
-        		</p>
-		    </div>
+			<!-- Card: Design Approach -->
+			<div class="about-card">
+				<h2 data-i18n="about.design.title">🎯 Προσέγγιση Σχεδίασης</h2>
+				<p data-i18n="about.design.text">
+					Η ιστοσελίδα ακολουθεί μια μινιμαλιστική, καθαρή αισθητική με έμφαση στην αναγνωσιμότητα.
+					Για καλύτερη εμπειρία χρήσης εφαρμόστηκαν glassmorphism, ομαλές μεταβάσεις και responsive διατάξεις.
+				</p>
+			</div>
 
+			<!-- Card: Future Improvements -->
+			<div class="about-card">
+				<h2 data-i18n="about.future.title">🚧 Μελλοντικές Βελτιώσεις</h2>
+				<p data-i18n="about.future.text">
+					Πιθανές αναβαθμίσεις: περισσότερες διαδραστικές προσομοιώσεις, πιο εκτενή κουίζ με βαθμολογία, αποθήκευση και στατιστικά αποτελεσμάτων.
+				</p>
+			</div>
 
-  		</div>
+		</div>
 	</div>
 
 <!-- ============================================

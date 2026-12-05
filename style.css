@@ -1308,6 +1308,7 @@ p {
 
 /* Ορατή εστίαση πληκτρολογίου (το .hero button έχει outline: none) */
 .dot-nav button.dot:focus-visible,
+.lang-btn:focus-visible,
 .menu-toggle:focus-visible,
 .lightbox button:focus-visible,
 .image-slider button:focus-visible,
@@ -1407,4 +1408,42 @@ img[role="button"]:focus-visible {
 .home-title,
 .home-subtitle {
   text-align: center;
+}
+
+/* Εναλλαγή γλώσσας EL | EN στο nav (και στο mobile menu): ενεργό = λευκό φόντο, μαύρα γράμματα (αντίθεση 21:1) */
+.lang-switch {
+    display: inline-flex;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.hero .lang-btn {
+    margin: 0;
+    padding: 6px 12px;
+    min-width: 44px;
+    min-height: 36px;
+    background: transparent;
+    color: #fff;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+}
+
+.hero .lang-btn[aria-pressed="true"] {
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .nav-links li.lang-li {
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero .lang-btn {
+        min-height: 44px;
+        min-width: 56px;
+        font-size: 1.1rem;
+    }
 }

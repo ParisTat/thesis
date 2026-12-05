@@ -28,15 +28,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const submitButton = form.querySelector('button[type="submit"]');
 
-    // Εμφανίζει μήνυμα (μόνο με textContent, ποτέ innerHTML) με το αντίστοιχο χρώμα
-    function showStatus(text, color) {
-        statusDiv.textContent = text;
-        statusDiv.style.color = color;
+    // Το τελευταίο μήνυμα, ώστε να ξαναγράφεται στη νέα γλώσσα όταν αλλάζει η γλώσσα
+    let lastStatus = null;
+
+    // Μετάφραση με το i18n (τα ελληνικά είναι το fallback)
+    function tr(key, fallback, vars) {
+        return window.i18n.t(key, fallback, vars);
     }
 
-    // Μήνυμα με σύνδεσμο προς το LinkedIn ως εναλλακτική επικοινωνία
-    function showFallback(text) {
-        showStatus(text + " Μπορείς να επικοινωνήσεις μαζί μου στο ", COLOR_ERROR);
+    // Γράφει το τελευταίο μήνυμα (μόνο με textContent, ποτέ innerHTML) με το αντίστοιχο χρώμα
+    function renderStatus() {
+        if (!lastStatus) return;
+        const s = lastStatus;
+        const text = tr(s.key, s.fallback, s.vars);
+        statusDiv.style.color = s.color;
+        if (!s.withLink) {
+            statusDiv.textContent = text;
+            return;
+        }
+        // Μήνυμα με σύνδεσμο προς το LinkedIn ως εναλλακτική επικοινωνία
+        statusDiv.textContent = text + " " + tr("contact.fb.lead", "Μπορείς να επικοινωνήσεις μαζί μου στο") + " ";
         const link = document.createElement("a");
         link.href = LINKEDIN_URL;
         link.target = "_blank";
@@ -45,6 +56,18 @@ document.addEventListener("DOMContentLoaded", function () {
         statusDiv.appendChild(link);
         statusDiv.appendChild(document.createTextNode("."));
     }
+
+    function showStatus(key, fallback, color, vars) {
+        lastStatus = { key: key, fallback: fallback, color: color, vars: vars, withLink: false };
+        renderStatus();
+    }
+
+    function showFallback(key, fallback) {
+        lastStatus = { key: key, fallback: fallback, color: COLOR_ERROR, vars: null, withLink: true };
+        renderStatus();
+    }
+
+    document.addEventListener("languagechange", renderStatus);
 
     // Όταν υποβληθεί η φόρμα
     form.addEventListener("submit", async function (e) {
@@ -58,33 +81,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Έλεγχος αν όλα τα πεδία είναι συμπληρωμένα και το email έχει σωστή μορφή
         if (!name || !email || !message) {
-            showStatus("Συμπλήρωσε όλα τα πεδία.", COLOR_ERROR);
+            showStatus("contact.err.empty", "Συμπλήρωσε όλα τα πεδία.", COLOR_ERROR);
             return;
         }
         if (name.length > NAME_MAX) {
-            showStatus("Το όνομα δεν μπορεί να ξεπερνά τους " + NAME_MAX + " χαρακτήρες.", COLOR_ERROR);
+            showStatus("contact.err.name", "Το όνομα δεν μπορεί να ξεπερνά τους {n} χαρακτήρες.", COLOR_ERROR, { n: NAME_MAX });
             return;
         }
         if (email.length > EMAIL_MAX || !EMAIL_PATTERN.test(email)) {
-            showStatus("Γράψε μια έγκυρη διεύθυνση email (έως " + EMAIL_MAX + " χαρακτήρες).", COLOR_ERROR);
+            showStatus("contact.err.email", "Γράψε μια έγκυρη διεύθυνση email (έως {n} χαρακτήρες).", COLOR_ERROR, { n: EMAIL_MAX });
             return;
         }
         if (message.length < MESSAGE_MIN || message.length > MESSAGE_MAX) {
-            showStatus("Το μήνυμα πρέπει να έχει από " + MESSAGE_MIN + " έως " + MESSAGE_MAX + " χαρακτήρες.", COLOR_ERROR);
+            showStatus("contact.err.message", "Το μήνυμα πρέπει να έχει από {min} έως {max} χαρακτήρες.", COLOR_ERROR, { min: MESSAGE_MIN, max: MESSAGE_MAX });
             return;
         }
 
         // Honeypot: οι άνθρωποι δεν βλέπουν το πεδίο, τα bots το συμπληρώνουν. Δεν στέλνουμε τίποτα.
         const botcheck = form.querySelector('input[name="botcheck"]');
         if (botcheck && botcheck.value) {
-            showStatus("Το μήνυμά σου στάλθηκε με επιτυχία!", COLOR_OK);
+            showStatus("contact.ok", "Το μήνυμά σου στάλθηκε με επιτυχία!", COLOR_OK);
             form.reset();
             return;
         }
 
         // Χωρίς key δεν προσποιούμαστε ότι στέλνουμε
         if (!WEB3FORMS_ACCESS_KEY) {
-            showFallback("Η αποστολή μηνυμάτων από τη φόρμα δεν είναι ακόμη διαθέσιμη.");
+            showFallback("contact.fb.unavailable", "Η αποστολή μηνυμάτων από τη φόρμα δεν είναι ακόμη διαθέσιμη.");
             return;
         }
 
@@ -100,7 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Απενεργοποιούμε το κουμπί όσο γίνεται η αποστολή
         if (submitButton) submitButton.disabled = true;
-        showStatus("Αποστολή…", COLOR_INFO);
+        showStatus("contact.sending", "Αποστολή…", COLOR_INFO);
 
         try {
             const response = await fetch(WEB3FORMS_ENDPOINT, { method: "POST", body: formData });
@@ -112,13 +135,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (response.ok && data && data.success) {
-                showStatus("Το μήνυμά σου στάλθηκε με επιτυχία!", COLOR_OK);
+                showStatus("contact.ok", "Το μήνυμά σου στάλθηκε με επιτυχία!", COLOR_OK);
                 form.reset();
             } else {
-                showFallback("Δεν ήταν δυνατή η αποστολή του μηνύματος. Δοκίμασε ξανά αργότερα.");
+                showFallback("contact.fb.failed", "Δεν ήταν δυνατή η αποστολή του μηνύματος. Δοκίμασε ξανά αργότερα.");
             }
         } catch (networkError) {
-            showFallback("Πρόβλημα σύνδεσης: το μήνυμα δεν στάλθηκε.");
+            showFallback("contact.fb.network", "Πρόβλημα σύνδεσης: το μήνυμα δεν στάλθηκε.");
         } finally {
             if (submitButton) submitButton.disabled = false;
         }
