@@ -26,6 +26,13 @@ document.addEventListener('DOMContentLoaded', () => {
             setMenuOpen(false);
         });
 
+        // Μετά την αλλαγή γλώσσας το menu κλείνει (η αλλαγή γίνεται από το i18n.js, εδώ μόνο κλείνουμε το πλαίσιο)
+        document.addEventListener('click', (e) => {
+            if (e.target.closest && e.target.closest('.lang-btn') && nav.classList.contains('active')) {
+                setMenuOpen(false);
+            }
+        });
+
         // Το πλήκτρο Esc κλείνει το menu και επιστρέφει την εστίαση στο κουμπί
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && nav.classList.contains('active')) {

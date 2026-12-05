@@ -6,7 +6,7 @@
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title data-i18n="meta.about.title">About | Μαύρες Τρύπες</title>
+		<title data-i18n="meta.about.title">Σχετικά | Μαύρες Τρύπες</title>
 		<meta name="description" content="Σχετικά με το project: ο σκοπός, οι τεχνολογίες και η δομή της εκπαιδευτικής ιστοσελίδας για τις μαύρες τρύπες." data-i18n-attr="content:meta.about.desc">
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
@@ -45,17 +45,17 @@
 
 			<ul class="nav-links">
 				<!-- Σύνδεσμος για την αρχική σελίδα -->
-				<li><a href="../index.html">Home</a></li>
+				<li><a href="../index.html" data-i18n="nav.home">Αρχική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "About" -->
-				<li><a href="About.html" class="active-page">About</a></li>
+				<li><a href="About.html" class="active-page" aria-current="page" data-i18n="nav.about">Σχετικά</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Theory" -->
-                <li><a href="Theory.html">Theory</a></li>
+                <li><a href="Theory.html" data-i18n="nav.theory">Θεωρία</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Quiz" -->
-				<li><a href="Quiz.html">Quiz</a></li>				
+				<li><a href="Quiz.html" data-i18n="nav.quiz">Κουίζ</a></li>				
 				<!-- Σύνδεσμος για τη σελίδα "Thesis" -->
-				<li><a href="Thesis.html">Thesis</a></li>
+				<li><a href="Thesis.html" data-i18n="nav.thesis">Διπλωματική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
-				<li><a href="Contact.html">Contact</a></li>
+				<li><a href="Contact.html" data-i18n="nav.contact">Επικοινωνία</a></li>
 				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
 				<li class="lang-li">
 					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
@@ -76,7 +76,7 @@
 
 		<!-- Εισαγωγικό Hero Text -->
 		<div class="container1 about-section" id="transitionIn">
-			<h1 data-i18n="about.title">Σχετικά με το Project</h1>
+			<h1 class="page-title" data-i18n="about.title">Σχετικά με το Project</h1>
 				<p data-i18n="about.intro">
         			Μια διαδραστική ιστοσελίδα που απλοποιεί και οπτικοποιεί σύνθετες αστροφυσικές έννοιες γύρω από τις μαύρες τρύπες. Δημιουργήθηκε στο πλαίσιο της διπλωματικής μου εργασίας.
       			</p>
@@ -113,7 +113,7 @@
 				<h2 data-i18n="about.structure.title">📁 Δομή</h2>
 				<p data-i18n-html="about.structure.text">
 					Η ιστοσελίδα αποτελείται από έξι κύριες ενότητες:<br>
-					<strong>Home</strong>, <strong>About</strong>, <strong>Theory</strong>, <strong>Quiz</strong>, <strong>Thesis</strong> και <strong>Contact</strong>.
+					<strong>Αρχική</strong>, <strong>Σχετικά</strong>, <strong>Θεωρία</strong>, <strong>Κουίζ</strong>, <strong>Διπλωματική</strong> και <strong>Επικοινωνία</strong>.
 				</p>
 			</div>
 
@@ -152,7 +152,7 @@
 ============================================ -->
 
 	<footer class="site-footer">
-		<p>Created by Tataridis P. R. &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
+		<p><span data-i18n="footer.credit">Δημιουργός: Π. Ρ. Ταταρίδης</span> &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
 	</footer>
 
 </body>

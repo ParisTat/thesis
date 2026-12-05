@@ -5,7 +5,7 @@
 		<!-- Καθορίζει την προβολή της ιστοσελίδας σε φορητές συσκευές -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<!-- Τίτλος της ιστοσελίδας -->
-		<title data-i18n="meta.contact.title">Contact | Μαύρες Τρύπες</title>
+		<title data-i18n="meta.contact.title">Επικοινωνία | Μαύρες Τρύπες</title>
 		<meta name="description" content="Επικοινωνία με τον Πάρι-Ραφαήλ Ταταρίδη, δημιουργό της ιστοσελίδας για τις μαύρες τρύπες: φόρμα επαφής και LinkedIn." data-i18n-attr="content:meta.contact.desc">
 		<!-- Εικονίδιο της ιστοσελίδας -->
 		<link rel="icon" type="image/x-icon" href="../images/black-hole-color.ico">
@@ -43,17 +43,17 @@
 
 			<ul class="nav-links">
 				<!-- Σύνδεσμος για την αρχική σελίδα -->
-				<li><a href="../index.html">Home</a></li>
+				<li><a href="../index.html" data-i18n="nav.home">Αρχική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "About" -->
-				<li><a href="About.html">About</a></li>
+				<li><a href="About.html" data-i18n="nav.about">Σχετικά</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Theory" -->
-                <li><a href="Theory.html">Theory</a></li>
+                <li><a href="Theory.html" data-i18n="nav.theory">Θεωρία</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Quiz" -->
-				<li><a href="Quiz.html">Quiz</a></li>
+				<li><a href="Quiz.html" data-i18n="nav.quiz">Κουίζ</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Thesis" -->				
-				<li><a href="Thesis.html">Thesis</a></li>
+				<li><a href="Thesis.html" data-i18n="nav.thesis">Διπλωματική</a></li>
 				<!-- Σύνδεσμος για τη σελίδα "Contact" -->
-				<li><a href="Contact.html" class="active-page">Contact</a></li>
+				<li><a href="Contact.html" class="active-page" aria-current="page" data-i18n="nav.contact">Επικοινωνία</a></li>
 				<!-- Εναλλαγή γλώσσας EL | EN (ίδιο markup σε όλες τις σελίδες· μέσα στη λίστα, άρα και στο mobile menu) -->
 				<li class="lang-li">
 					<div class="lang-switch" role="group" aria-label="Γλώσσα" data-i18n-attr="aria-label:lang.group">
@@ -74,7 +74,7 @@
 ============================================ -->
 
 		<section class="contact-intro">
-		<h2 data-i18n="contact.who">Ποιος είμαι;</h2>
+		<h1 class="page-title" data-i18n="contact.who">Ποιος είμαι;</h1>
 		<img src="../images/me.webp" width="360" height="360" alt="Φωτογραφία προφίλ του Πάρη" data-i18n-attr="alt:contact.photo" class="profile-photo">
 		<p data-i18n-html="contact.intro">Ονομάζομαι Πάρις-Ραφαήλ Ταταρίδης, φοιτητής/προγραμματιστής με πάθος για την εξερεύνηση του διαστήματος, την επιστήμη και την ανάπτυξη λογισμικού. Το συγκεκριμένο project αποτελεί μέρος της διπλωματικής μου εργασίας και στόχος του είναι να παρουσιάσει, με διαδραστικό και ενημερωτικό τρόπο, τις έννοιες γύρω από τις μαύρες τρύπες.
 		<br>
@@ -95,7 +95,7 @@
 				<!-- Honeypot κατά του spam: κρυφό πεδίο που τα bots τσεκάρουν -->
 				<input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
-				<button type="submit" data-i18n="contact.send">Αποστολή</button>
+				<button type="submit" class="btn btn--primary" data-i18n="contact.send">Αποστολή</button>
 			</form>
 			<div id="form-status" role="status" aria-live="polite" style="margin-top: 1rem;"></div>
 				
@@ -108,7 +108,7 @@
 ============================================ -->
 
 		<footer class="site-footer">
-			<p>Created by Tataridis P. R. &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
+			<p><span data-i18n="footer.credit">Δημιουργός: Π. Ρ. Ταταρίδης</span> &mdash; <a href="https://www.linkedin.com/in/paris-rafail-tataridis-494767231/" target="_blank">LinkedIn</a></p>
 		</footer>
 </body>
 
