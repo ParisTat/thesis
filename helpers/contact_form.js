@@ -1,7 +1,7 @@
 // Το access key του Web3Forms (δημόσιο εκ σχεδιασμού). Ο Πάρις το επικολλά εδώ ανάμεσα στα εισαγωγικά.
 // Όσο είναι κενό, η φόρμα ΔΕΝ προσποιείται ότι στέλνει και δείχνει εναλλακτικό τρόπο επικοινωνίας.
 // Στο dashboard του Web3Forms περιόρισε το key στο domain paristat.github.io.
-const WEB3FORMS_ACCESS_KEY = '';
+const WEB3FORMS_ACCESS_KEY = 'd43d7422-0a5e-4037-86e2-004b5d48168c';
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const LINKEDIN_URL = "https://www.linkedin.com/in/paris-rafail-tataridis-494767231/";
