@@ -100,6 +100,11 @@ window.I18N_EN = {
     // --- Thesis ---
     'thesis.title': 'Diploma Thesis',
     'thesis.open': 'Open / download the PDF (16 MB, in Greek)',
+    'thesis.lead': 'The full text of the diploma thesis (School of Applied Mathematical and Physical Sciences, NTUA, 2025): the theory of black holes and the design and implementation of this website. The text is in Greek.',
+    'thesis.note.title': 'About this version',
+    'thesis.note.text': 'The thesis describes the first version of this website (2025). Since then the site has evolved considerably: new design, English version, new quiz and many improvements.',
+    'thesis.note.link': 'See the graded version',
+    'thesis.fallback': 'On this device the PDF cannot be shown inside the page. Press the button below to open it in a new tab or download it.',
     'thesis.frame': 'Diploma thesis (PDF, in Greek)',
 
     // --- Quiz (μόνο το chrome· οι ερωτήσεις είναι για το μέρος 2) ---
@@ -191,6 +196,7 @@ window.I18N_EN = {
     'theory.science.p3': 'The boundary around the black hole is defined by the <strong>Schwarzschild Radius</strong>, that is, the radius to which an object must be compressed to become a black hole. For example, if the Earth is compressed into a sphere with a radius of about 9 mm (a diameter of about 1.8 cm, the size of a marble), it will become a black hole.',
     'theory.science.p4': 'Although the equations that describe their behaviour are complicated, the basic idea is that gravity is not simply a force – it is the result of the curvature of spacetime itself.',
     'theory.src.einstein': 'Einstein-Online (Max Planck): Schwarzschild radius (for the mass of the Earth, 9 mm)',
+    'theory.masses.caption': 'Observed mass ranges of compact objects, with mass in solar masses (logarithmic scale). From left to right: white dwarf, neutron star, stellar black hole, intermediate-mass black hole (the question mark shows that this mass range has hardly been observed) and supermassive black hole. The text inside the image is in English.',
     'theory.science.caption': 'Mass curves spacetime. The greater the mass, the deeper the curvature.',
     'theory.phen.title': 'Phenomena and Effects of Black Holes',
     'theory.phen.intro': 'Black holes are not simply "holes" in space. They cause spectacular phenomena that we can detect and observe indirectly.',
