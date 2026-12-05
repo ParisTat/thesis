@@ -23,7 +23,7 @@ pages/             # About, Contact, Quiz, Theory, Thesis (one HTML file each)
 helpers/           # one small script per behaviour: burger menu, hero video, sliders, lightbox, quiz, contact form, back-to-top,
                    # i18n.js (EL/EN switch) + i18n-en.js (English dictionary)
 images/            # WebP images, hero video, icons; gallery thumbnails are `galleryN-thumb.webp`, full size `galleryN.webp`
-style.css          # the single stylesheet
+style.css          # the single stylesheet; design tokens in :root (colours, gutter, container, radii), shared .page-title and .btn / .btn--primary / .btn--secondary
 ΔΙΠΛΩΜΑΤΙΚΗ ….pdf  # the thesis text
 ```
 
@@ -44,7 +44,7 @@ Greek is the default and the source of truth: the Greek text stays in the HTML. 
 - The choice is stored in `localStorage` (`lang`); `?lang=en` / `?lang=el` in the URL wins and is stored.
 - The `EL | EN` buttons are one `<li class="lang-li">` at the end of `.nav-links` on every page (same markup, so it is also in
   the mobile menu). Load order in `<head>`: `i18n-en.js`, then `i18n.js`, both `defer`, before the other scripts.
-- Do not translate the page names in the nav (Home, About, Theory, Quiz, Thesis, Contact); the thesis text refers to them.
+- Nav labels are Greek in the HTML (Αρχική, Σχετικά, Θεωρία, Κουίζ, Διπλωματική, Επικοινωνία) and English from the dictionary (`nav.*`: Home, About, Theory, Quiz, Thesis, Contact). The thesis text may still use the English page names; check it when renaming.
 - Quiz: each question in `helpers/quiz.js` has an `en` object (`question`, `optionA` to `optionD`) next to the Greek fields; `correctOption` is shared, so
   the answer cannot differ between languages. `renderQuestionText()` re-renders the shown question on `languagechange`.
 - A missing English key silently falls back to Greek, so check a page in EN mode for leftover Greek after adding text.
